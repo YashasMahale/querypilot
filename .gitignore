@@ -1,0 +1,20 @@
+# Secrets and local configuration
+.env
+
+# Local databases, logs and runtime state
+*.db
+*.db-journal
+server.log
+*_column_locks.json
+*_table_sources.json
+snapshots/
+data/
+
+# Downloaded public benchmarks (several GB; see README for download links)
+tests/eval/benchmarks/
+
+# Python and OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+*.progress.log

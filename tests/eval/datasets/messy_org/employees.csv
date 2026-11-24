@@ -1,0 +1,14 @@
+Employee ID,Employee Name,Department ID,Manager ID,Designation,Salary,Joining Year,Phone
+E001,  Arjun ,D01,M01,Software Engineer,"₹75,000",2022,98450-11111
+E002,Ananya,D01,M01,Data Scientist,85000,2021,N/A
+E003,Rohan,D01,M01,Intern,"Rs. 25,000",2025,-
+E004,Meera,D02,M02,HR Executive,"55,000",2023,
+E005,Kavya,D02,M02,Recruiter,60k,2022,98450-22222
+E006,Vikram,D03,M03,Accountant,INR 65000,2020,N/A
+E007,Diya,D03,M03,Financial Analyst,"70,000.00",2021,98450-33333
+E008,Sanjay,D04,M04,Marketing Executive,58000,2023,null
+E009,Ishaan,D04,M04,Content Strategist,"62,000",2022,98450-44444
+E010,Nisha,D05,M05,Sales Executive,"₹50,000",2024,-
+E011,Aditya,D05,M05,Sales Analyst,68000, 2021,98450-55555
+E012,Pooja,D01,M01,ML Engineer,"90,000",2020,N/A
+E005,Kavya ,D02,M02,Recruiter,60000,2022,98450-22222

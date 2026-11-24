@@ -1,0 +1,25 @@
+[
+ {
+  "model": "qwen2.5-coder:7b",
+  "own_sql_accuracy": 96.67,
+  "own_error_recovery": 88.89,
+  "own_follow_up": 100.0,
+  "own_unsafe_blocking": 100.0,
+  "seconds_per_request": 13.0,
+  "ambiguity_accuracy": 95.24,
+  "messy_data_accuracy": 100.0,
+  "guardrail_decision_accuracy": 99.01,
+  "self_correction_rate": 100.0,
+  "spider_accuracy": 81.33,
+  "spider_cases": 150,
+  "spider_recovery": 28.57,
+  "sparc_accuracy": 70.09,
+  "sparc_cases": 107,
+  "sparc_follow_up": 65.67,
+  "sparc_recovery": 25.0,
+  "cosql_accuracy": 72.22,
+  "cosql_cases": 18,
+  "cosql_follow_up": 58.33,
+  "cosql_recovery": null
+ }
+]

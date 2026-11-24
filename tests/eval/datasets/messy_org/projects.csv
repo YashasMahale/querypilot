@@ -1,0 +1,7 @@
+Project ID,Project Name,Department ID,Manager ID,Budget,Status,Start Date
+P001,AI Platform,D01,M01,"₹1,50,000",Active,2024-01-15
+P002,Employee Portal,D02,M02,40000,completed,01/03/2023
+P003,Financial Dashboard,D03,M03,"Rs 60,000",ACTIVE,10-Jun-2024
+P004,Digital Campaign,D04,M04,80k,active ,"Feb 20, 2025"
+P005,CRM Automation,D05,M05,"1,00,000",Pending,05/08/2025
+P006,ML Prediction System,D01,M01,1.2 lakh,Completed,30/11/2023

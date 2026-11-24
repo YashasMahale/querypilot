@@ -1,0 +1,1092 @@
+{
+ "summary": {
+  "accuracy": 95.24,
+  "correct": 40,
+  "total": 42,
+  "by_category": {
+   "column": [
+    4,
+    5
+   ],
+   "messy": [
+    14,
+    14
+   ],
+   "synonym": [
+    8,
+    9
+   ],
+   "typo": [
+    7,
+    7
+   ],
+   "vague": [
+    7,
+    7
+   ]
+  },
+  "assumption_disclosed_for_ambiguous": [
+   10,
+   12
+  ]
+ },
+ "seconds": 521.4,
+ "records": [
+  {
+   "id": "amb-t01",
+   "cat": "typo",
+   "q": "Show employees in the Enginering department",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT employee_name FROM employees_cleaned_v2 AS e JOIN departments_cleaned_v2 AS d ON e.department_id = d.department_id WHERE d.department_name = 'Engineering';",
+   "assumptions": [
+    "Read \"enginering\" as \"Engineering\"."
+   ],
+   "notes": [
+    "\"enginering\" in the question is a misspelling of the value 'Engineering' in departments_cleaned_v2.department_name; filter on 'Engineering'."
+   ],
+   "got": [
+    [
+     "Ananya"
+    ],
+    [
+     "Arjun"
+    ],
+    [
+     "Pooja"
+    ],
+    [
+     "Rohan"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 13.0
+  },
+  {
+   "id": "amb-t02",
+   "cat": "typo",
+   "q": "Which departments are in Bangaluru?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT department_name FROM departments_cleaned_v2 WHERE location = 'Bengaluru';",
+   "assumptions": [
+    "Read \"bangaluru\" as \"Bengaluru\"."
+   ],
+   "notes": [
+    "\"bangaluru\" in the question is a misspelling of the value 'Bengaluru' in departments_cleaned_v2.location; filter on 'Bengaluru'."
+   ],
+   "got": [
+    [
+     "Engineering"
+    ],
+    [
+     "Finance"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 11.6
+  },
+  {
+   "id": "amb-t03",
+   "cat": "typo",
+   "q": "List projects that are activ",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT project_name FROM projects_cleaned_v2 WHERE status = 'Active';",
+   "assumptions": [
+    "Read \"activ\" as \"Active\"."
+   ],
+   "notes": [
+    "\"activ\" in the question is a misspelling of the value 'Active' in projects_cleaned_v2.status; filter on 'Active'."
+   ],
+   "got": [
+    [
+     "AI Platform"
+    ],
+    [
+     "Financial Dashboard"
+    ],
+    [
+     "Digital Campaign"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 10.0
+  },
+  {
+   "id": "amb-t04",
+   "cat": "typo",
+   "q": "How many employes work in Finanse?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT COUNT(T1.employee_name) FROM employees_cleaned_v2 AS T1 JOIN departments_cleaned_v2 AS T2 ON T1.department_id = T2.department_id WHERE T2.department_name = 'Finance';",
+   "assumptions": [
+    "Read \"finanse\" as \"Finance\".",
+    "Read \"employes\" as \"employee\"."
+   ],
+   "notes": [
+    "\"finanse\" in the question is a misspelling of the value 'Finance' in departments_cleaned_v2.department_name; filter on 'Finance'.",
+    "\"employes\" in the question is a misspelling of the column employees_cleaned_v2.employee_id / employees_cleaned_v2.employee_name."
+   ],
+   "got": [
+    [
+     2
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 14.9
+  },
+  {
+   "id": "amb-t05",
+   "cat": "typo",
+   "q": "Who is the manger of the Markting department?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT managers_cleaned_v2.manager_name FROM departments_cleaned_v2 JOIN managers_cleaned_v2 ON departments_cleaned_v2.department_id = managers_cleaned_v2.department_id WHERE departments_cleaned_v2.department_name = 'Marketing';",
+   "assumptions": [
+    "Read \"markting\" as \"Marketing\".",
+    "Read \"manger\" as \"manager\"."
+   ],
+   "notes": [
+    "\"markting\" in the question is a misspelling of the value 'Marketing' in departments_cleaned_v2.department_name; filter on 'Marketing'.",
+    "\"manger\" in the question is a misspelling of the column employees_cleaned_v2.manager_id / managers_cleaned_v2.manager_id / managers_cleaned_v2.manager_name / projects_cleaned_v2.manager_id."
+   ],
+   "got": [
+    [
+     "Neha Rao"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 13.8
+  },
+  {
+   "id": "amb-t06",
+   "cat": "typo",
+   "q": "Show the salry of Pooja",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT salary FROM employees_cleaned_v2 WHERE employee_name = 'Pooja';",
+   "assumptions": [
+    "Read \"salry\" as \"salary\"."
+   ],
+   "notes": [
+    "\"salry\" in the question is a misspelling of the column employees_cleaned_v2.salary / managers_cleaned_v2.salary."
+   ],
+   "got": [
+    [
+     90000
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 10.9
+  },
+  {
+   "id": "amb-t07",
+   "cat": "typo",
+   "q": "Which departments are in Bangalore?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT department_name FROM departments_cleaned_v2 WHERE location = 'Bengaluru';",
+   "assumptions": [
+    "Read \"Bangalore\" as \"Bengaluru\"."
+   ],
+   "notes": [
+    "\"Bangalore\" is another name for the value 'Bengaluru' in departments_cleaned_v2.location; filter on 'Bengaluru'."
+   ],
+   "got": [
+    [
+     "Engineering"
+    ],
+    [
+     "Finance"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 3.6
+  },
+  {
+   "id": "amb-s01",
+   "cat": "synonym",
+   "q": "What is the total pay of the HR staff?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT SUM(e.salary) FROM employees_cleaned_v2 e JOIN departments_cleaned_v2 d ON e.department_id = d.department_id WHERE d.department_name = 'HR';",
+   "assumptions": [],
+   "notes": [
+    "\"pay\" refers to the column employees_cleaned_v2.salary.",
+    "\"staff\" means a employee (table employees_cleaned_v2)."
+   ],
+   "got": [
+    [
+     115000
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 13.4
+  },
+  {
+   "id": "amb-s02",
+   "cat": "synonym",
+   "q": "Headcount per department",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT department_id, COUNT(employee_id) AS headcount FROM employees_cleaned_v2 GROUP BY department_id;",
+   "assumptions": [],
+   "notes": [
+    "\"headcount\" means the number of employees (COUNT of employee rows)."
+   ],
+   "got": [
+    [
+     "D01",
+     4
+    ],
+    [
+     "D02",
+     2
+    ],
+    [
+     "D03",
+     2
+    ],
+    [
+     "D04",
+     2
+    ],
+    [
+     "D05",
+     2
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 12.0
+  },
+  {
+   "id": "amb-s03",
+   "cat": "synonym",
+   "q": "Who is the boss of Kavya?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT manager_name FROM managers_cleaned_v2 WHERE manager_id IN (SELECT manager_id FROM employees_cleaned_v2 WHERE employee_name = 'Kavya');",
+   "assumptions": [],
+   "notes": [
+    "\"boss\" means a manager (table managers_cleaned_v2)."
+   ],
+   "got": [
+    [
+     "Priya Nair"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 17.9
+  },
+  {
+   "id": "amb-s04",
+   "cat": "synonym",
+   "q": "When did Meera join?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT joining_year FROM employees_cleaned_v2 WHERE employee_name = 'Meera';",
+   "assumptions": [],
+   "notes": [
+    "\"join\" refers to the column employees_cleaned_v2.joining_year."
+   ],
+   "got": [
+    [
+     2023
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 12.7
+  },
+  {
+   "id": "amb-s05",
+   "cat": "synonym",
+   "q": "What is the spend on the CRM Automation project?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT budget FROM projects_cleaned_v2 WHERE project_name = 'CRM Automation';",
+   "assumptions": [],
+   "notes": [
+    "\"spend\" refers to the column projects_cleaned_v2.budget."
+   ],
+   "got": [
+    [
+     100000
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 11.3
+  },
+  {
+   "id": "amb-s06",
+   "cat": "synonym",
+   "q": "Which team does Ishaan belong to?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT T2.department_name FROM employees_cleaned_v2 AS T1 JOIN departments_cleaned_v2 AS T2 ON T1.department_id = T2.department_id WHERE T1.employee_name = 'Ishaan';",
+   "assumptions": [],
+   "notes": [
+    "\"team\" means a department (table departments_cleaned_v2)."
+   ],
+   "got": [
+    [
+     "Marketing"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 15.3
+  },
+  {
+   "id": "amb-s07",
+   "cat": "synonym",
+   "q": "List the workers hired in 2022",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT * FROM employees_cleaned_v2 WHERE joining_year = 2022;",
+   "assumptions": [],
+   "notes": [
+    "\"hired\" refers to the column employees_cleaned_v2.joining_year.",
+    "\"workers\" means a employee (table employees_cleaned_v2)."
+   ],
+   "got": [
+    [
+     "E001",
+     "Arjun",
+     "D01",
+     "M01",
+     "Software Engineer",
+     75000,
+     2022
+    ],
+    [
+     "E005",
+     "Kavya",
+     "D02",
+     "M02",
+     "Recruiter",
+     60000,
+     2022
+    ],
+    [
+     "E009",
+     "Ishaan",
+     "D04",
+     "M04",
+     "Content Strategist",
+     62000,
+     2022
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 12.0
+  },
+  {
+   "id": "amb-s08",
+   "cat": "synonym",
+   "q": "What is the compensation of the Finance head?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT managers_cleaned_v2.salary FROM managers_cleaned_v2 JOIN departments_cleaned_v2 ON managers_cleaned_v2.department_id = departments_cleaned_v2.department_id WHERE departments_cleaned_v2.department_name = 'Finance';",
+   "assumptions": [],
+   "notes": [
+    "\"compensation\" refers to the column managers_cleaned_v2.salary.",
+    "\"head\" means a manager (table managers_cleaned_v2)."
+   ],
+   "got": [
+    [
+     110000
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 15.0
+  },
+  {
+   "id": "amb-s09",
+   "cat": "synonym",
+   "q": "How many projects are ongoing?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT count(*) FROM projects_cleaned_v2 WHERE status = 'Active';",
+   "assumptions": [
+    "Read \"ongoing\" as status = \"Active\"."
+   ],
+   "notes": [
+    "\"ongoing\" means projects_cleaned_v2.status = 'Active'."
+   ],
+   "got": [
+    [
+     3
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 11.4
+  },
+  {
+   "id": "amb-c01",
+   "cat": "column",
+   "q": "What is the average salary?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT AVG(salary) FROM employees_cleaned_v2;",
+   "assumptions": [
+    "Used employees_cleaned_v2.salary (managers_cleaned_v2 also has a salary column; name it in the question to use that instead)."
+   ],
+   "notes": [
+    "\"salary\" exists in several tables (employees_cleaned_v2, managers_cleaned_v2) and the question does not say which; use employees_cleaned_v2.salary only."
+   ],
+   "got": [
+    [
+     63583.333333333336
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 11.3
+  },
+  {
+   "id": "amb-c02",
+   "cat": "column",
+   "q": "Who has the highest salary?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT employee_name FROM employees_cleaned_v2 ORDER BY salary DESC LIMIT 1;",
+   "assumptions": [
+    "Used employees_cleaned_v2.salary (managers_cleaned_v2 also has a salary column; name it in the question to use that instead)."
+   ],
+   "notes": [
+    "\"salary\" exists in several tables (employees_cleaned_v2, managers_cleaned_v2) and the question does not say which; use employees_cleaned_v2.salary only."
+   ],
+   "got": [
+    [
+     "Pooja"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 13.1
+  },
+  {
+   "id": "amb-c03",
+   "cat": "column",
+   "q": "How many people earn more than 100000?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT COUNT(*) FROM managers_cleaned_v2 WHERE salary > 100000 UNION ALL SELECT COUNT(*) FROM employees_cleaned_v2 WHERE salary > 100000;",
+   "assumptions": [
+    "Salary includes every table that has it (managers_cleaned_v2, employees_cleaned_v2)."
+   ],
+   "notes": [
+    "\"earn\" refers to the column managers_cleaned_v2.salary / employees_cleaned_v2.salary.",
+    "Both managers_cleaned_v2.salary and employees_cleaned_v2.salary hold salary values and the question covers everyone, so combine the rows of both tables (UNION ALL) before filtering or aggregating."
+   ],
+   "got": [
+    [
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 13.3
+  },
+  {
+   "id": "amb-c04",
+   "cat": "column",
+   "q": "Show salaries in Engineering",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT employees_cleaned_v2.salary FROM employees_cleaned_v2 JOIN departments_cleaned_v2 ON employees_cleaned_v2.department_id = departments_cleaned_v2.department_id WHERE departments_cleaned_v2.department_name = 'Engineering';",
+   "assumptions": [
+    "Used employees_cleaned_v2.salary (managers_cleaned_v2 also has a salary column; name it in the question to use that instead)."
+   ],
+   "notes": [
+    "\"salary\" exists in several tables (employees_cleaned_v2, managers_cleaned_v2) and the question does not say which; use employees_cleaned_v2.salary only."
+   ],
+   "got": [
+    [
+     25000
+    ],
+    [
+     75000
+    ],
+    [
+     85000
+    ],
+    [
+     90000
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 14.0
+  },
+  {
+   "id": "amb-c05",
+   "cat": "column",
+   "q": "Which department has the largest budget?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT T1.department_name FROM departments_cleaned_v2 AS T1 JOIN projects_cleaned_v2 AS T2 ON T1.department_id = T2.department_id ORDER BY T2.budget DESC LIMIT 1;",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     "Engineering"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 14.2
+  },
+  {
+   "id": "amb-v01",
+   "cat": "vague",
+   "q": "Who are the high earners?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT employee_name FROM employees_cleaned_v2 WHERE salary > (SELECT AVG(salary) FROM employees_cleaned_v2);",
+   "assumptions": [
+    "\"high earners\" was taken to mean earning more than the average salary of employees_cleaned_v2."
+   ],
+   "notes": [
+    "No threshold was given, so \"high earners\" means rows earning more than the average salary of employees_cleaned_v2 (compare with a subquery: salary > (SELECT AVG(salary) FROM employees_cleaned_v2))."
+   ],
+   "got": [
+    [
+     "Arjun"
+    ],
+    [
+     "Ananya"
+    ],
+    [
+     "Vikram"
+    ],
+    [
+     "Diya"
+    ],
+    [
+     "Aditya"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 13.1
+  },
+  {
+   "id": "amb-v02",
+   "cat": "vague",
+   "q": "List the recent joiners",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT employee_id, employee_name, joining_year FROM employees_cleaned_v2 WHERE joining_year = (SELECT MAX(joining_year) FROM employees_cleaned_v2);",
+   "assumptions": [
+    "\"recent joiners\" was taken to mean joining_year = the most recent joining_year in the data."
+   ],
+   "notes": [
+    "\"joiners\" refers to the column employees_cleaned_v2.joining_year.",
+    "\"recent joiners\" means the rows whose joining_year equals the most recent value in the data (joining_year = (SELECT MAX(joining_year) FROM employees_cleaned_v2))."
+   ],
+   "got": [
+    [
+     "E003",
+     "Rohan",
+     2025
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 12.9
+  },
+  {
+   "id": "amb-v03",
+   "cat": "vague",
+   "q": "Which are the big projects?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT project_name FROM projects_cleaned_v2 WHERE budget > (SELECT AVG(budget) FROM projects_cleaned_v2);",
+   "assumptions": [
+    "\"big projects\" was taken to mean with budget above the average budget of projects_cleaned_v2."
+   ],
+   "notes": [
+    "No threshold was given, so \"big projects\" means rows with budget above the average budget of projects_cleaned_v2 (compare with a subquery: budget > (SELECT AVG(budget) FROM projects_cleaned_v2))."
+   ],
+   "got": [
+    [
+     "AI Platform"
+    ],
+    [
+     "CRM Automation"
+    ],
+    [
+     "ML Prediction System"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 11.9
+  },
+  {
+   "id": "amb-v04",
+   "cat": "vague",
+   "q": "Which departments are small?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT department_name FROM departments_cleaned_v2 WHERE department_id IN (SELECT department_id FROM employees_cleaned_v2 GROUP BY department_id HAVING COUNT(employee_id) < (SELECT AVG(employee_count) FROM (SELECT COUNT(employee_id) AS employee_count FROM employees_cleaned_v2 GROUP BY department_id)));",
+   "assumptions": [
+    "\"departments are small\" was measured by number of employees (below average)."
+   ],
+   "notes": [
+    "\"departments are small\" means departments whose number of employees is below the average number of employees per department."
+   ],
+   "got": [
+    [
+     "HR"
+    ],
+    [
+     "Finance"
+    ],
+    [
+     "Marketing"
+    ],
+    [
+     "Sales"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 14.1
+  },
+  {
+   "id": "amb-v05",
+   "cat": "vague",
+   "q": "Show the low earners",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT employee_name, salary FROM employees_cleaned_v2 WHERE salary < (SELECT AVG(salary) FROM employees_cleaned_v2);",
+   "assumptions": [
+    "\"low earners\" was taken to mean earning less than the average salary of employees_cleaned_v2."
+   ],
+   "notes": [
+    "No threshold was given, so \"low earners\" means rows earning less than the average salary of employees_cleaned_v2 (compare with a subquery: salary < (SELECT AVG(salary) FROM employees_cleaned_v2))."
+   ],
+   "got": [
+    [
+     "Rohan",
+     25000
+    ],
+    [
+     "Meera",
+     55000
+    ],
+    [
+     "Kavya",
+     60000
+    ],
+    [
+     "Sanjay",
+     58000
+    ],
+    [
+     "Ishaan",
+     62000
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 12.9
+  },
+  {
+   "id": "amb-v06",
+   "cat": "vague",
+   "q": "Which is the top department?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT department_name FROM departments_cleaned_v2 WHERE budget = (SELECT MAX(budget) FROM departments_cleaned_v2);",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     "Engineering"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 13.8
+  },
+  {
+   "id": "amb-v07",
+   "cat": "vague",
+   "q": "Who are the longest-serving employees?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT employee_name FROM employees_cleaned_v2 WHERE joining_year = (SELECT MIN(joining_year) FROM employees_cleaned_v2);",
+   "assumptions": [
+    "\"longest-serving employees\" was taken to mean joining_year = the earliest joining_year in the data."
+   ],
+   "notes": [
+    "\"longest-serving employees\" means the rows whose joining_year equals the earliest value in the data (joining_year = (SELECT MIN(joining_year) FROM employees_cleaned_v2))."
+   ],
+   "got": [
+    [
+     "Vikram"
+    ],
+    [
+     "Pooja"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 13.1
+  },
+  {
+   "id": "messy-01",
+   "cat": "messy",
+   "q": "How many employees are there?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT count(*) FROM employees;",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     12
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 10.7
+  },
+  {
+   "id": "messy-02",
+   "cat": "messy",
+   "q": "What is the total salary of Engineering employees?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT SUM(e.salary) FROM employees e JOIN departments d ON e.department_id = d.department_id WHERE d.department_name = 'Engineering';",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     275000
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 13.3
+  },
+  {
+   "id": "messy-03",
+   "cat": "messy",
+   "q": "List the active projects",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT project_name FROM projects WHERE status = 'Active';",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     "AI Platform"
+    ],
+    [
+     "Financial Dashboard"
+    ],
+    [
+     "Digital Campaign"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 10.7
+  },
+  {
+   "id": "messy-04",
+   "cat": "messy",
+   "q": "Which departments are located in Bengaluru?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT department_name FROM departments WHERE location = 'Bengaluru';",
+   "assumptions": [],
+   "notes": [
+    "\"located\" refers to the column departments.location."
+   ],
+   "got": [
+    [
+     "Engineering"
+    ],
+    [
+     "Finance"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 11.6
+  },
+  {
+   "id": "messy-05",
+   "cat": "messy",
+   "q": "What is the total budget of completed projects?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT sum(budget) FROM projects WHERE status = 'Completed';",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     160000
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 10.9
+  },
+  {
+   "id": "messy-06",
+   "cat": "messy",
+   "q": "Which projects started in 2024?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT project_name FROM projects WHERE start_date LIKE '2024%';",
+   "assumptions": [],
+   "notes": [
+    "\"started\" refers to the column projects.start_date."
+   ],
+   "got": [
+    [
+     "AI Platform"
+    ],
+    [
+     "Financial Dashboard"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 11.3
+  },
+  {
+   "id": "messy-07",
+   "cat": "messy",
+   "q": "What is the average salary in Sales?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT AVG(e.salary) FROM employees e JOIN departments d ON e.department_id = d.department_id WHERE d.department_name = 'Sales';",
+   "assumptions": [
+    "Used employees.salary (managers also has a salary column; name it in the question to use that instead)."
+   ],
+   "notes": [
+    "\"salary\" exists in several tables (employees, managers) and the question does not say which; use employees.salary only."
+   ],
+   "got": [
+    [
+     59000.0
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 12.9
+  },
+  {
+   "id": "messy-08",
+   "cat": "messy",
+   "q": "Which employees joined before 2022?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT * FROM employees WHERE joining_year < 2022;",
+   "assumptions": [],
+   "notes": [
+    "\"joined\" refers to the column employees.joining_year."
+   ],
+   "got": [
+    [
+     "E002",
+     "Ananya",
+     "D01",
+     "M01",
+     "Data Scientist",
+     85000,
+     2021,
+     NaN
+    ],
+    [
+     "E006",
+     "Vikram",
+     "D03",
+     "M03",
+     "Accountant",
+     65000,
+     2020,
+     NaN
+    ],
+    [
+     "E007",
+     "Diya",
+     "D03",
+     "M03",
+     "Financial Analyst",
+     70000,
+     2021,
+     "98450-33333"
+    ],
+    [
+     "E011",
+     "Aditya",
+     "D05",
+     "M05",
+     "Sales Analyst",
+     68000,
+     2021,
+     "98450-55555"
+    ],
+    [
+     "E012",
+     "Pooja",
+     "D01",
+     "M01",
+     "ML Engineer",
+     90000,
+     2020,
+     NaN
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 12.2
+  },
+  {
+   "id": "messy-09",
+   "cat": "messy",
+   "q": "Which project started first?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT project_name FROM projects ORDER BY start_date ASC LIMIT 1;",
+   "assumptions": [],
+   "notes": [
+    "\"started\" refers to the column projects.start_date."
+   ],
+   "got": [
+    [
+     "Employee Portal"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 11.4
+  },
+  {
+   "id": "messy-10",
+   "cat": "messy",
+   "q": "What is Arjun's designation?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT designation FROM employees WHERE employee_name = 'Arjun';",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     "Software Engineer"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 11.6
+  },
+  {
+   "id": "messy-11",
+   "cat": "messy",
+   "q": "How many projects have a budget above 100000?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT COUNT(*) FROM projects WHERE budget > 100000;",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     2
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 11.7
+  },
+  {
+   "id": "messy-12",
+   "cat": "messy",
+   "q": "What is the total budget for each status?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT status, SUM(budget) FROM projects GROUP BY status;",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     "Active",
+     290000
+    ],
+    [
+     "Completed",
+     160000
+    ],
+    [
+     "Pending",
+     100000
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 11.9
+  },
+  {
+   "id": "messy-13",
+   "cat": "messy",
+   "q": "Which manager has the highest salary?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT manager_name FROM managers ORDER BY salary DESC LIMIT 1;",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     "Rahul Sharma"
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 12.0
+  },
+  {
+   "id": "messy-14",
+   "cat": "messy",
+   "q": "How many employees have a phone number on record?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT count(DISTINCT employee_id) FROM employees WHERE phone IS NOT NULL;",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     5
+    ]
+   ],
+   "error": "",
+   "engine": "Local Ollama (qwen2.5-coder:7b)",
+   "seconds": 12.8
+  }
+ ]
+}

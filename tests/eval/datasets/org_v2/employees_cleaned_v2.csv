@@ -1,0 +1,13 @@
+employee_id,employee_name,department_id,manager_id,designation,salary,joining_year
+E001,Arjun,D01,M01,Software Engineer,75000,2022
+E002,Ananya,D01,M01,Data Scientist,85000,2021
+E003,Rohan,D01,M01,Intern,25000,2025
+E004,Meera,D02,M02,HR Executive,55000,2023
+E005,Kavya,D02,M02,Recruiter,60000,2022
+E006,Vikram,D03,M03,Accountant,65000,2020
+E007,Diya,D03,M03,Financial Analyst,70000,2021
+E008,Sanjay,D04,M04,Marketing Executive,58000,2023
+E009,Ishaan,D04,M04,Content Strategist,62000,2022
+E010,Nisha,D05,M05,Sales Executive,50000,2024
+E011,Aditya,D05,M05,Sales Analyst,68000,2021
+E012,Pooja,D01,M01,ML Engineer,90000,2020

@@ -1,0 +1,11 @@
+emp_id,first_name,last_name,department_id,role,salary,hire_date,performance_rating
+101,Aarav,Sharma,1,Senior Software Engineer,145000,2021-03-15,4.8
+102,Priya,Nair,1,Data Scientist,132000,2022-06-01,4.9
+103,Rohan,Verma,2,Financial Analyst,95000,2020-01-10,4.2
+104,Ananya,Iyer,3,Marketing Specialist,88000,2023-02-20,4.5
+105,Kavita,Deshmukh,2,Finance Manager,155000,2019-11-05,4.7
+106,Vikram,Patel,4,Operations Lead,110000,2021-08-18,4.1
+107,Neha,Kulkarni,1,Frontend Developer,98000,2023-09-12,4.6
+108,Siddharth,Rao,3,Growth Strategist,102000,2022-01-15,4.4
+109,Aditi,Joshi,4,Logistics Coordinator,82000,2024-01-08,4.3
+110,Manish,Reddy,1,DevOps Engineer,125000,2021-05-25,4.7

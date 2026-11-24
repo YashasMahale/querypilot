@@ -1,0 +1,7 @@
+product_id,product_name,category,cost_price,selling_price,stock_quantity
+201,Enterprise AI Analytics Suite,Software,450.0,1200.0,85
+202,Cloud Data Connector,Software,150.0,399.0,140
+203,Edge AI Gateway Device,Hardware,280.0,650.0,45
+204,Secure IoT Sensor Hub,Hardware,120.0,240.0,60
+205,Automated SQL Query Accelerator,Software,200.0,550.0,110
+206,Developer API Token Pack,Service,50.0,150.0,300

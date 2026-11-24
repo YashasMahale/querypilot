@@ -1,0 +1,6 @@
+department_id,department_name,manager_id,location,annual_budget
+1,Engineering,101,Bengaluru,5400000
+2,Finance,105,Mumbai,3200000
+3,Marketing,108,Delhi,2600000
+4,Operations,106,Hyderabad,1900000
+5,Human Resources,109,Pune,1200000

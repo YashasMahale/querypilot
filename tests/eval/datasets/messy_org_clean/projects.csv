@@ -1,0 +1,7 @@
+project_id,project_name,department_id,manager_id,budget,status,start_date
+P001,AI Platform,D01,M01,150000,Active,2024-01-15
+P002,Employee Portal,D02,M02,40000,Completed,2023-03-01
+P003,Financial Dashboard,D03,M03,60000,Active,2024-06-10
+P004,Digital Campaign,D04,M04,80000,Active,2025-02-20
+P005,CRM Automation,D05,M05,100000,Pending,2025-08-05
+P006,ML Prediction System,D01,M01,120000,Completed,2023-11-30

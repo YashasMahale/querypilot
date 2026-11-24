@@ -1,0 +1,408 @@
+[bird] 1534 groups, 1534 cases, 1534 groups left -> bench_bird.jsonl
+[bird] loaded california_schools (3 tables, 0.4s)
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT MAX(ROUND((Free Meal Count (K-12) / Enrollment (K-12)), 2)) AS highest_eligible_free_rate FROM frpm WHERE County Name = 'Alameda'"
+  }
+[bird] 1 bird-0000 OK  done 135.9s
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT DISTINCT ROUND(Percent (%) Eligible Free (Ages 5-17), 2) FROM frpm WHERE School Type = 'Continuation High Schools' ORDER BY Percent (%) Eligible Free (Ages 5-17) ASC LIMIT 3"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT DISTINCT frpm.Percent (%) Eligible Free (Ages 5-17) FROM frpm WHERE frpm.School Type = 'Continuation High Schools' ORDER BY frpm.Percent (%) Eligible Free (Ages 5-17) ASC LIMIT 3"
+ 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT DISTINCT frpm.Percent (%) Eligible Free (Ages 5-17) FROM frpm WHERE frpm.School Type = 'Continuation High Schools' ORDER BY frpm.Percent (%) Eligible Free (Ages 5-17) ASC LIMIT 3"
+ 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT DISTINCT frpm.Percent (%) Eligible Free (Ages 5-17) FROM frpm WHERE frpm.School Type = 'Continuation High Schools' ORDER BY frpm.Percent (%) Eligible Free (Ages 5-17) ASC LIMIT 3"
+ 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT DISTINCT ROUND(Percent (%) Eligible Free (Ages 5-17), 2) FROM frpm WHERE School Type = 'Continuation High Schools' ORDER BY Percent (%) Eligible Free (Ages 5-17) ASC LIMIT 3"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT DISTINCT frpm.Percent (%) Eligible Free (Ages 5-17) FROM frpm WHERE frpm.School Type = 'Continuation High Schools' ORDER BY frpm.Percent (%) Eligible Free (Ages 5-17) ASC LIMIT 3"
+ 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT DISTINCT frpm.Percent (%) Eligible Free (Ages 5-17) FROM frpm WHERE frpm.School Type = 'Continuation High Schools' ORDER BY frpm.Percent (%) Eligible Free (Ages 5-17) ASC LIMIT 3"
+ 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT DISTINCT frpm.Percent (%) Eligible Free (Ages 5-17) FROM frpm WHERE frpm.School Type = 'Continuation High Schools' ORDER BY frpm.Percent (%) Eligible Free (Ages 5-17) ASC LIMIT 3"
+ 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT DISTINCT ROUND(Percent (%) Eligible Free (Ages 5-17), 2) FROM frpm WHERE School Type = 'Continuation High Schools' ORDER BY Percent (%) Eligible Free (Ages 5-17) ASC LIMIT 3"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT DISTINCT frpm.Percent (%) Eligible Free (Ages 5-17) FROM frpm WHERE frpm.School Type = 'Continuation High Schools' ORDER BY frpm.Percent (%) Eligible Free (Ages 5-17) ASC LIMIT 3"
+ 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT DISTINCT frpm.Percent (%) Eligible Free (Ages 5-17) FROM frpm WHERE frpm.School Type = 'Continuation High Schools' ORDER BY frpm.Percent (%) Eligible Free (Ages 5-17) ASC LIMIT 3"
+ 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT DISTINCT frpm.Percent (%) Eligible Free (Ages 5-17) FROM frpm WHERE frpm.School Type = 'Continuation High Schools' ORDER BY frpm.Percent (%) Eligible Free (Ages 5-17) ASC LIMIT 3"
+ 
+[bird] 2 bird-0001 no  failed 538.7s
+[bird] 3 bird-0002 no  done 78.3s
+[bird] 4 bird-0003 OK  done 51.9s
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT frpm.Phone FROM frpm WHERE frpm.Charter School (Y/N) = 1 AND frpm.OpenDate > '2000-01-01'"
+  }
+[bird] 5 bird-0004 no  done 72.9s
+[bird] 6 bird-0005 no  done 44.2s
+[bird] 7 bird-0006 no  done 19.4s
+[bird] 8 bird-0007 OK  done 47.7s
+[bird] 9 bird-0008 no  done 29.5s
+[bird] 10 bird-0009 no  failed 90.1s
+[bird] 11 bird-0010 no  done 21.9s
+[bird] 12 bird-0011 no  done 44.6s
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT MAX(ROUND(100 * (Free Meal Count (Ages 5-17) / Enrollment (Ages 5-17)), 2)) AS highest_eligible_free_rate FROM frpm WHERE (NumGE1500 / NumTstTakr) > 0.3"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT MAX(Percent (%) Eligible Free (Ages 5-17)) FROM frpm WHERE (NumGE1500 / NumTstTakr) > 0.3"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT MAX(Percent (%) Eligible Free (Ages 5-17)) FROM frpm WHERE (NumGE1500 / NumTstTakr) > 0.3"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT MAX(Percent (%) Eligible Free (Ages 5-17)) FROM frpm WHERE (NumGE1500 / NumTstTakr) > 0.3"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT MAX(ROUND(100 * (Free Meal Count (Ages 5-17) / Enrollment (Ages 5-17)), 2)) AS highest_eligible_free_rate FROM frpm WHERE (NumGE1500 / NumTstTakr) > 0.3"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT MAX(Percent (%) Eligible Free (Ages 5-17)) FROM frpm WHERE (NumGE1500 / NumTstTakr) > 0.3"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT MAX(Percent (%) Eligible Free (Ages 5-17)) FROM frpm WHERE (NumGE1500 / NumTstTakr) > 0.3"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT MAX(Percent (%) Eligible Free (Ages 5-17)) FROM frpm WHERE (NumGE1500 / NumTstTakr) > 0.3"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT MAX(ROUND(100 * (Free Meal Count (Ages 5-17) / Enrollment (Ages 5-17)), 2)) AS highest_eligible_free_rate FROM frpm WHERE (NumGE1500 / NumTstTakr) > 0.3"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT MAX(Percent (%) Eligible Free (Ages 5-17)) FROM frpm WHERE (NumGE1500 / NumTstTakr) > 0.3"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT MAX(Percent (%) Eligible Free (Ages 5-17)) FROM frpm WHERE (NumGE1500 / NumTstTakr) > 0.3"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT MAX(Percent (%) Eligible Free (Ages 5-17)) FROM frpm WHERE (NumGE1500 / NumTstTakr) > 0.3"
+  }
+[bird] 13 bird-0012 no  failed 548.5s
+[bird] 14 bird-0013 no  done 18.4s
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT schools.NCESSchool FROM schools ORDER BY schools.Enrollment (Ages 5-17) DESC LIMIT 5"
+  }
+[bird] 15 bird-0014 no  failed 24.6s
+[bird] 16 bird-0015 no  done 77.9s
+[bird] 17 bird-0016 no  failed 122.1s
+[bird] 18 bird-0017 no  done 18.0s
+[bird] 19 bird-0018 no  failed 85.1s
+[bird] 20 bird-0019 OK  done 18.8s
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM frpm WHERE County Name = 'Amador' AND Low Grade = '9' AND High Grade = '12'"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE schools.County = 'Amador' AND schools.GSserved = '9-12' AND frpm.Low Grade = '9' AND frpm.High Grade = '12'"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE schools.County = 'Amador' AND schools.GSserved = '9-12' AND frpm.Low Grade = '9' AND frpm.High Grade = '12'"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE schools.County = 'Amador' AND schools.GSserved = '9-12' AND frpm.Low Grade = '9' AND frpm.High Grade = '12'"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM frpm WHERE County Name = 'Amador' AND Low Grade = '9' AND High Grade = '12'"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE schools.County = 'Amador' AND schools.GSserved = '9-12' AND frpm.Low Grade = '9' AND frpm.High Grade = '12'"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE schools.County = 'Amador' AND schools.GSserved = '9-12' AND frpm.Low Grade = '9' AND frpm.High Grade = '12'"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE schools.County = 'Amador' AND schools.GSserved = '9-12' AND frpm.Low Grade = '9' AND frpm.High Grade = '12'"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM frpm WHERE County Name = 'Amador' AND Low Grade = '9' AND High Grade = '12'"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE schools.County = 'Amador' AND schools.GSserved = '9-12' AND frpm.Low Grade = '9' AND frpm.High Grade = '12'"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE schools.County = 'Amador' AND schools.GSserved = '9-12' AND frpm.Low Grade = '9' AND frpm.High Grade = '12'"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE schools.County = 'Amador' AND schools.GSserved = '9-12' AND frpm.Low Grade = '9' AND frpm.High Grade = '12'"
+  }
+[bird] 21 bird-0020 no  failed 528.3s
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM frpm WHERE County Name = 'Los Angeles' AND Enrollment (K-12) > 500 AND Percent (%) Eligible Free (K-12) < 700"
+  }
+[bird] 22 bird-0021 no  failed 32.9s
+[bird] 23 bird-0022 no  done 20.4s
+[bird] 24 bird-0023 OK  done 31.1s
+[bird] 25 bird-0024 no  failed 124.7s
+[bird] 26 bird-0025 no  failed 94.4s
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT s.School, s.Street, s.City, s.Zip, s.State FROM schools s WHERE s.School LIKE '%High School%' AND s.OpenDate IS NOT NULL AND s.ClosedDate IS NULL AND s.Percent (%) Eligible Free (Ag
+[bird] 27 bird-0026 no  failed 47.6s
+[bird] 28 bird-0027 no  failed 160.9s
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT frpm.School Name, frpm.DOCType FROM frpm WHERE frpm.Percent (%) Eligible FRPM (K-12) > (SELECT AVG(frpm.Percent (%) Eligible FRPM (K-12)) FROM frpm)"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT s.School, s.DOCType FROM schools s WHERE s.FundingType = 'Locally funded' AND s.Enrollment (K-12) - s.Enrollment (Ages 5-17) > (SELECT AVG(s2.Enrollment (K-12) - s2.Enrollment (Ages
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT s.School, s.DOCType FROM schools s WHERE s.FundingType = 'Locally funded' AND s.Enrollment (K-12) - s.Enrollment (Ages 5-17) > (SELECT AVG(s2.Enrollment (K-12) - s2.Enrollment (Ages
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT s.School, s.DOCType FROM schools s WHERE s.FundingType = 'Locally funded' AND s.Enrollment (K-12) - s.Enrollment (Ages 5-17) > (SELECT AVG(s2.Enrollment (K-12) - s2.Enrollment (Ages
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT frpm.School Name, frpm.DOCType FROM frpm WHERE frpm.Percent (%) Eligible FRPM (K-12) > (SELECT AVG(frpm.Percent (%) Eligible FRPM (K-12)) FROM frpm)"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT s.School, s.DOCType FROM schools s WHERE s.FundingType = 'Locally funded' AND s.Enrollment (K-12) - s.Enrollment (Ages 5-17) > (SELECT AVG(s2.Enrollment (K-12) - s2.Enrollment (Ages
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT s.School, s.DOCType FROM schools s WHERE s.FundingType = 'Locally funded' AND s.Enrollment (K-12) - s.Enrollment (Ages 5-17) > (SELECT AVG(s2.Enrollment (K-12) - s2.Enrollment (Ages
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT s.School, s.DOCType FROM schools s WHERE s.FundingType = 'Locally funded' AND s.Enrollment (K-12) - s.Enrollment (Ages 5-17) > (SELECT AVG(s2.Enrollment (K-12) - s2.Enrollment (Ages
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT frpm.School Name, frpm.DOCType FROM frpm WHERE frpm.Percent (%) Eligible FRPM (K-12) > (SELECT AVG(frpm.Percent (%) Eligible FRPM (K-12)) FROM frpm)"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT s.School, s.DOCType FROM schools s WHERE s.FundingType = 'Locally funded' AND s.Enrollment (K-12) - s.Enrollment (Ages 5-17) > (SELECT AVG(s2.Enrollment (K-12) - s2.Enrollment (Ages
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT s.School, s.DOCType FROM schools s WHERE s.FundingType = 'Locally funded' AND s.Enrollment (K-12) - s.Enrollment (Ages 5-17) > (SELECT AVG(s2.Enrollment (K-12) - s2.Enrollment (Ages
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT s.School, s.DOCType FROM schools s WHERE s.FundingType = 'Locally funded' AND s.Enrollment (K-12) - s.Enrollment (Ages 5-17) > (SELECT AVG(s2.Enrollment (K-12) - s2.Enrollment (Ages
+[bird] 29 bird-0028 no  failed 801.6s
+[bird] 30 bird-0029 no  failed 73.6s
+[bird] 31 bird-0030 no  failed 72.7s
+[bird] 32 bird-0031 no  done 24.4s
+[bird] 33 bird-0032 no  failed 147.6s
+[bird] 34 bird-0033 no  done 25.0s
+[bird] 35 bird-0034 no  done 51.0s
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT e.AdmEmail1 FROM frpm e WHERE e.Charter School (Y/N) = 1 ORDER BY e.Enrollment (K-12) ASC LIMIT 1"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT e1.AdmEmail1 FROM frpm e1 JOIN schools e2 ON e1.School Code = e2.School AND e1.Charter School (Y/N) = 1 AND e1.Enrollment (K-12) = e2.Enrollment (K-12) WHERE e1.Enrollment (K-12) = 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT e1.AdmEmail1 FROM frpm e1 JOIN schools e2 ON e1.School Code = e2.School AND e1.Charter School (Y/N) = 1 AND e1.Enrollment (K-12) = e2.Enrollment (K-12) WHERE e1.Enrollment (K-12) = 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT e1.AdmEmail1 FROM frpm e1 JOIN schools e2 ON e1.School Code = e2.School AND e1.Charter School (Y/N) = 1 AND e1.Enrollment (K-12) = e2.Enrollment (K-12) WHERE e1.Enrollment (K-12) = 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT e.AdmEmail1 FROM frpm e WHERE e.Charter School (Y/N) = 1 ORDER BY e.Enrollment (K-12) ASC LIMIT 1"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT e1.AdmEmail1 FROM frpm e1 JOIN schools e2 ON e1.School Code = e2.School AND e1.Charter School (Y/N) = 1 AND e1.Enrollment (K-12) = e2.Enrollment (K-12) WHERE e1.Enrollment (K-12) = 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT e1.AdmEmail1 FROM frpm e1 JOIN schools e2 ON e1.School Code = e2.School AND e1.Charter School (Y/N) = 1 AND e1.Enrollment (K-12) = e2.Enrollment (K-12) WHERE e1.Enrollment (K-12) = 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT e1.AdmEmail1 FROM frpm e1 JOIN schools e2 ON e1.School Code = e2.School AND e1.Charter School (Y/N) = 1 AND e1.Enrollment (K-12) = e2.Enrollment (K-12) WHERE e1.Enrollment (K-12) = 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT e.AdmEmail1 FROM frpm e WHERE e.Charter School (Y/N) = 1 ORDER BY e.Enrollment (K-12) ASC LIMIT 1"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT e1.AdmEmail1 FROM frpm e1 JOIN schools e2 ON e1.School Code = e2.School AND e1.Charter School (Y/N) = 1 AND e1.Enrollment (K-12) = e2.Enrollment (K-12) WHERE e1.Enrollment (K-12) = 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT e1.AdmEmail1 FROM frpm e1 JOIN schools e2 ON e1.School Code = e2.School AND e1.Charter School (Y/N) = 1 AND e1.Enrollment (K-12) = e2.Enrollment (K-12) WHERE e1.Enrollment (K-12) = 
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT e1.AdmEmail1 FROM frpm e1 JOIN schools e2 ON e1.School Code = e2.School AND e1.Charter School (Y/N) = 1 AND e1.Enrollment (K-12) = e2.Enrollment (K-12) WHERE e1.Enrollment (K-12) = 
+[bird] 36 bird-0035 no  failed 560.8s
+[bird] 37 bird-0036 no  done 76.4s
+[bird] 38 bird-0037 no  done 47.7s
+[bird] 39 bird-0038 no  failed 86.4s
+[bird] 40 bird-0039 no  failed 88.3s
+[bird] 41 bird-0040 no  done 26.4s
+[bird] 42 bird-0041 no  done 59.1s
+[bird] 43 bird-0042 no  failed 75.4s
+[bird] 44 bird-0043 no  done 20.5s
+[bird] 45 bird-0044 no  done 20.3s
+[bird] 46 bird-0045 OK  done 58.1s
+[bird] 47 bird-0046 no  failed 83.7s
+[bird] 48 bird-0047 OK  done 19.3s
+[bird] 49 bird-0048 no  done 27.5s
+[bird] 50 bird-0049 no  done 2551.6s
+[bird] 51 bird-0050 OK  done 67.8s
+[bird] 52 bird-0051 no  done 42.9s
+[bird] 53 bird-0052 no  done 74.7s
+[bird] 54 bird-0053 no  done 18.8s
+[bird] 55 bird-0054 OK  done 44.3s
+[bird] 56 bird-0055 OK  done 17.3s
+[bird] 57 bird-0056 no  done 15.0s
+[bird] 58 bird-0057 no  done 75.3s
+[bird] 59 bird-0058 no  done 15.3s
+[bird] 60 bird-0059 OK  done 22.3s
+[bird] 61 bird-0060 OK  done 17.0s
+[bird] 62 bird-0061 OK  done 14.5s
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE County = 'Los Angeles' AND Charter = 0 AND (Free Meal Count (K-12) * 100.0 / Enrollment (K-12)) < 0.18"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE County = 'Los Angeles' AND Charter = 0 AND (Free Meal Count (K-12) * 100.0 / Enrollment (K-12)) < 0.18"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE County = 'Los Angeles' AND Charter = 0 AND (Free Meal Count (K-12) * 100.0 / Enrollment (K-12)) < 0.18"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE County = 'Los Angeles' AND Charter = 0 AND (Free Meal Count (K-12) * 100.0 / Enrollment (K-12)) < 0.18"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE County = 'Los Angeles' AND Charter = 0 AND (Free Meal Count (K-12) * 100.0 / Enrollment (K-12)) < 0.18"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE County = 'Los Angeles' AND Charter = 0 AND (Free Meal Count (K-12) * 100.0 / Enrollment (K-12)) < 0.18"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE County = 'Los Angeles' AND Charter = 0 AND (Free Meal Count (K-12) * 100.0 / Enrollment (K-12)) < 0.18"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE County = 'Los Angeles' AND Charter = 0 AND (Free Meal Count (K-12) * 100.0 / Enrollment (K-12)) < 0.18"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE County = 'Los Angeles' AND Charter = 0 AND (Free Meal Count (K-12) * 100.0 / Enrollment (K-12)) < 0.18"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE County = 'Los Angeles' AND Charter = 0 AND (Free Meal Count (K-12) * 100.0 / Enrollment (K-12)) < 0.18"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE County = 'Los Angeles' AND Charter = 0 AND (Free Meal Count (K-12) * 100.0 / Enrollment (K-12)) < 0.18"
+  }
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM schools WHERE County = 'Los Angeles' AND Charter = 0 AND (Free Meal Count (K-12) * 100.0 / Enrollment (K-12)) < 0.18"
+  }
+[bird] 63 bird-0062 no  failed 549.6s
+[bird] 64 bird-0063 no  done 18.2s
+[bird] 65 bird-0064 OK  done 16.7s
+[bird] 66 bird-0065 no  failed 83.6s
+[bird] 67 bird-0066 no  done 34.9s
+[bird] 68 bird-0067 no  done 26.7s
+[bird] 69 bird-0068 OK  done 28.9s
+[bird] 70 bird-0069 no  done 16.6s
+[bird] 71 bird-0070 OK  done 21.1s
+[bird] 72 bird-0071 no  failed 82.0s
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {"sql": "SELECT COUNT(*) FROM frpm WHERE Academic Year = '2014-2015' AND School Type = 'State Special Schools' AND Low Grade = '5' AND High Grade = '17' AND Enrollment (Ages 5-17) > 0"}
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM frpm WHERE frpm.Academic Year = '2014-2015' AND frpm.Educational Option Type = 'State Special School' AND frpm.County Code = '17' AND frpm.Low Grade = '5' AND frpm.Hig
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM frpm WHERE frpm.Academic Year = '2014-2015' AND frpm.Educational Option Type = 'State Special School' AND frpm.County Code = '17' AND frpm.Low Grade = '5' AND frpm.Hig
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM frpm WHERE frpm.Academic Year = '2014-2015' AND frpm.Educational Option Type = 'State Special School' AND frpm.County Code = '17' AND frpm.Low Grade = '5' AND frpm.Hig
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {"sql": "SELECT COUNT(*) FROM frpm WHERE Academic Year = '2014-2015' AND School Type = 'State Special Schools' AND Low Grade = '5' AND High Grade = '17' AND Enrollment (Ages 5-17) > 0"}
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM frpm WHERE frpm.Academic Year = '2014-2015' AND frpm.Educational Option Type = 'State Special School' AND frpm.County Code = '17' AND frpm.Low Grade = '5' AND frpm.Hig
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM frpm WHERE frpm.Academic Year = '2014-2015' AND frpm.Educational Option Type = 'State Special School' AND frpm.County Code = '17' AND frpm.Low Grade = '5' AND frpm.Hig
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM frpm WHERE frpm.Academic Year = '2014-2015' AND frpm.Educational Option Type = 'State Special School' AND frpm.County Code = '17' AND frpm.Low Grade = '5' AND frpm.Hig
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {"sql": "SELECT COUNT(*) FROM frpm WHERE Academic Year = '2014-2015' AND School Type = 'State Special Schools' AND Low Grade = '5' AND High Grade = '17' AND Enrollment (Ages 5-17) > 0"}
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM frpm WHERE frpm.Academic Year = '2014-2015' AND frpm.Educational Option Type = 'State Special School' AND frpm.County Code = '17' AND frpm.Low Grade = '5' AND frpm.Hig
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM frpm WHERE frpm.Academic Year = '2014-2015' AND frpm.Educational Option Type = 'State Special School' AND frpm.County Code = '17' AND frpm.Low Grade = '5' AND frpm.Hig
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT COUNT(*) FROM frpm WHERE frpm.Academic Year = '2014-2015' AND frpm.Educational Option Type = 'State Special School' AND frpm.County Code = '17' AND frpm.Low Grade = '5' AND frpm.Hig
+[bird] 73 bird-0072 no  failed 629.4s
+[bird] 74 bird-0073 no  failed 123.0s
+[bird] 75 bird-0074 OK  done 51.2s
+[bird] 76 bird-0075 no  done 114.8s
+[bird] 77 bird-0076 no  done 43.0s
+[bird] 78 bird-0077 no  failed 128.7s
+[QueryPilot LLM Notice] Local Ollama (qwen3:4b) returned no usable SQL: {
+  "sql": "SELECT frpm.Low Grade, frpm.High Grade, COUNT(*) FROM frpm JOIN schools ON schools.City = 'Adelanto' AND schools.School = frpm.School Name GROUP BY frpm.Low Grade, frpm.High Grade ORDER BY
+[bird] 79 bird-0078 no  done 135.5s
+[bird] 80 bird-0079 no  done 18.1s
+[bird] 81 bird-0080 no  done 21.2s
+[bird] 82 bird-0081 no  done 19.7s
+[bird] 83 bird-0082 no  done 39.3s
+[bird] 84 bird-0083 no  failed 116.8s
+[bird] 85 bird-0084 no  done 19.7s
+[bird] 86 bird-0085 no  done 44.5s
+[bird] 87 bird-0086 no  done 39.0s
+[bird] 88 bird-0087 no  done 54.7s
+[bird] 89 bird-0088 no  done 59.6s
+[bird] loaded financial (8 tables, 3.8s)
+[bird] 90 bird-0089 no  done 68.1s
+[bird] 91 bird-0090 OK  done 61.6s
+[bird] 92 bird-0091 no  done 63.5s
+[bird] 93 bird-0092 no  done 56.9s
+[bird] 94 bird-0093 no  done 86.7s
+[bird] 95 bird-0094 no  done 76.8s
+[bird] 96 bird-0095 no  done 53.9s
+[bird] 97 bird-0096 OK  done 68.1s
+[bird] 98 bird-0097 OK  done 69.5s
+[bird] 99 bird-0098 no  done 73.3s
+[bird] 100 bird-0099 no  done 55.8s
+[bird] 101 bird-0100 OK  done 71.6s
+[bird] 102 bird-0101 no  done 64.0s
+[bird] 103 bird-0102 no  done 70.5s
+[bird] 104 bird-0103 OK  done 64.9s
+[bird] 105 bird-0104 OK  done 59.6s
+[bird] 106 bird-0105 OK  done 65.9s
+[bird] 107 bird-0106 OK  done 79.4s
+[bird] 108 bird-0107 OK  done 70.7s
+[bird] 109 bird-0108 no  done 68.6s
+[bird] 110 bird-0109 OK  done 65.3s
+[bird] 111 bird-0110 no  done 84.5s
+[bird] 112 bird-0111 no  done 64.5s
+[bird] 113 bird-0112 OK  done 66.5s
+[bird] 114 bird-0113 OK  done 59.9s
+[bird] 115 bird-0114 no  done 56.0s
+[bird] 116 bird-0115 OK  done 53.4s
+[bird] 117 bird-0116 no  done 70.8s
+[bird] 118 bird-0117 OK  done 49.9s
+[bird] 119 bird-0118 no  done 56.4s
+[bird] 120 bird-0119 OK  done 54.0s
+[bird] 121 bird-0120 OK  done 119.0s
+[bird] 122 bird-0121 no  done 50.9s
+[bird] 123 bird-0122 OK  done 49.4s
+[bird] 124 bird-0123 OK  done 76.8s
+[bird] 125 bird-0124 OK  done 49.3s
+[bird] 126 bird-0125 no  done 73.7s
+[bird] 127 bird-0126 no  done 60.8s
+[bird] 128 bird-0127 OK  done 14.5s
+[bird] 129 bird-0128 no  failed 138.9s
+[bird] 130 bird-0129 no  failed 167.5s
+[bird] 131 bird-0130 no  done 88.5s
+[bird] 132 bird-0131 no  done 49.6s
+[bird] 133 bird-0132 OK  done 58.1s
+[bird] 134 bird-0133 no  done 87.7s
+[bird] 135 bird-0134 OK  done 49.3s
+[bird] 136 bird-0135 OK  done 59.6s
+[bird] 137 bird-0136 no  done 70.4s
+[bird] 138 bird-0137 OK  done 83.5s
+[bird] 139 bird-0138 no  done 54.0s
+[bird] 140 bird-0139 OK  done 54.8s
+[bird] 141 bird-0140 OK  done 48.8s
+[bird] 142 bird-0141 OK  done 88.7s
+[bird] 143 bird-0142 no  failed 146.1s
+[bird] 144 bird-0143 OK  done 55.6s
+[bird] 145 bird-0144 no  done 51.5s
+[bird] 146 bird-0145 no  done 55.7s
+[bird] 147 bird-0146 OK  done 89.7s
+[bird] 148 bird-0147 OK  done 56.9s
+[bird] 149 bird-0148 OK  done 50.8s
+[bird] 150 bird-0149 no  done 29.7s
+[bird] 151 bird-0150 OK  done 40.6s
+[bird] 152 bird-0151 no  done 100.4s
+[bird] 153 bird-0152 no  done 47.0s
+[bird] 154 bird-0153 OK  done 45.2s
+[bird] 155 bird-0154 OK  done 48.0s
+[bird] 156 bird-0155 no  done 59.4s
+[bird] 157 bird-0156 OK  done 55.6s
+[bird] 158 bird-0157 OK  done 36.9s
+[bird] 159 bird-0158 no  failed 108.8s
+[bird] 160 bird-0159 OK  done 61.6s
+[bird] 161 bird-0160 OK  done 51.6s
+[bird] 162 bird-0161 OK  done 52.7s
+[bird] 163 bird-0162 OK  done 19.2s
+[bird] 164 bird-0163 OK  done 50.1s
+[bird] 165 bird-0164 no  failed 119.0s
+[bird] 166 bird-0165 OK  done 70.3s
+[bird] 167 bird-0166 OK  done 45.1s
+[bird] 168 bird-0167 OK  done 61.3s
+[bird] 169 bird-0168 no  done 55.0s
+[QueryPilot LLM Notice] ollama: Remote end closed connection without response

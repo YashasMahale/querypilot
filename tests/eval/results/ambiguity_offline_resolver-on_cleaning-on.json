@@ -1,0 +1,1467 @@
+{
+ "summary": {
+  "accuracy": 35.71,
+  "correct": 15,
+  "total": 42,
+  "by_category": {
+   "column": [
+    1,
+    5
+   ],
+   "messy": [
+    10,
+    14
+   ],
+   "synonym": [
+    3,
+    9
+   ],
+   "typo": [
+    1,
+    7
+   ],
+   "vague": [
+    0,
+    7
+   ]
+  },
+  "assumption_disclosed_for_ambiguous": [
+   10,
+   12
+  ]
+ },
+ "seconds": 0.4,
+ "records": [
+  {
+   "id": "amb-t01",
+   "cat": "typo",
+   "q": "Show employees in the Enginering department",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT employees_cleaned_v2.* FROM employees_cleaned_v2 JOIN departments_cleaned_v2 ON employees_cleaned_v2.department_id = departments_cleaned_v2.department_id LIMIT 50;",
+   "assumptions": [
+    "Read \"enginering\" as \"Engineering\"."
+   ],
+   "notes": [
+    "\"enginering\" in the question is a misspelling of the value 'Engineering' in departments_cleaned_v2.department_name; filter on 'Engineering'."
+   ],
+   "got": [
+    [
+     "E001",
+     "Arjun",
+     "D01",
+     "M01",
+     "Software Engineer",
+     75000,
+     2022
+    ],
+    [
+     "E002",
+     "Ananya",
+     "D01",
+     "M01",
+     "Data Scientist",
+     85000,
+     2021
+    ],
+    [
+     "E003",
+     "Rohan",
+     "D01",
+     "M01",
+     "Intern",
+     25000,
+     2025
+    ],
+    [
+     "E004",
+     "Meera",
+     "D02",
+     "M02",
+     "HR Executive",
+     55000,
+     2023
+    ],
+    [
+     "E005",
+     "Kavya",
+     "D02",
+     "M02",
+     "Recruiter",
+     60000,
+     2022
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-t02",
+   "cat": "typo",
+   "q": "Which departments are in Bangaluru?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM departments_cleaned_v2 LIMIT 50;",
+   "assumptions": [
+    "Read \"bangaluru\" as \"Bengaluru\"."
+   ],
+   "notes": [
+    "\"bangaluru\" in the question is a misspelling of the value 'Bengaluru' in departments_cleaned_v2.location; filter on 'Bengaluru'."
+   ],
+   "got": [
+    [
+     "D01",
+     "Engineering",
+     "Bengaluru"
+    ],
+    [
+     "D02",
+     "HR",
+     "Mumbai"
+    ],
+    [
+     "D03",
+     "Finance",
+     "Bengaluru"
+    ],
+    [
+     "D04",
+     "Marketing",
+     "Delhi"
+    ],
+    [
+     "D05",
+     "Sales",
+     "Hyderabad"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-t03",
+   "cat": "typo",
+   "q": "List projects that are activ",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM projects_cleaned_v2 LIMIT 50;",
+   "assumptions": [
+    "Read \"activ\" as \"Active\"."
+   ],
+   "notes": [
+    "\"activ\" in the question is a misspelling of the value 'Active' in projects_cleaned_v2.status; filter on 'Active'."
+   ],
+   "got": [
+    [
+     "P001",
+     "AI Platform",
+     "D01",
+     "M01",
+     150000,
+     "Active"
+    ],
+    [
+     "P002",
+     "Employee Portal",
+     "D02",
+     "M02",
+     40000,
+     "Completed"
+    ],
+    [
+     "P003",
+     "Financial Dashboard",
+     "D03",
+     "M03",
+     60000,
+     "Active"
+    ],
+    [
+     "P004",
+     "Digital Campaign",
+     "D04",
+     "M04",
+     80000,
+     "Active"
+    ],
+    [
+     "P005",
+     "CRM Automation",
+     "D05",
+     "M05",
+     100000,
+     "Pending"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-t04",
+   "cat": "typo",
+   "q": "How many employes work in Finanse?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT COUNT(*) AS total_count FROM employees_cleaned_v2;",
+   "assumptions": [
+    "Read \"finanse\" as \"Finance\".",
+    "Read \"employes\" as \"employee\"."
+   ],
+   "notes": [
+    "\"finanse\" in the question is a misspelling of the value 'Finance' in departments_cleaned_v2.department_name; filter on 'Finance'.",
+    "\"employes\" in the question is a misspelling of the column employees_cleaned_v2.employee_id / employees_cleaned_v2.employee_name."
+   ],
+   "got": [
+    [
+     12
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-t05",
+   "cat": "typo",
+   "q": "Who is the manger of the Markting department?",
+   "pass": false,
+   "outcome": "failed",
+   "sql": "",
+   "assumptions": [
+    "Read \"markting\" as \"Marketing\".",
+    "Read \"manger\" as \"manager\"."
+   ],
+   "notes": [
+    "\"markting\" in the question is a misspelling of the value 'Marketing' in departments_cleaned_v2.department_name; filter on 'Marketing'.",
+    "\"manger\" in the question is a misspelling of the column employees_cleaned_v2.manager_id / managers_cleaned_v2.manager_id / managers_cleaned_v2.manager_name / projects_cleaned_v2.manager_id."
+   ],
+   "got": [],
+   "error": "The offline compiler could not build a statement for this change, so no data was modified. Rephrase the request or connect an LLM provider.",
+   "engine": "",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-t06",
+   "cat": "typo",
+   "q": "Show the salry of Pooja",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT * FROM employees_cleaned_v2 WHERE employees_cleaned_v2.employee_name = 'Pooja' LIMIT 50;",
+   "assumptions": [
+    "Read \"salry\" as \"salary\"."
+   ],
+   "notes": [
+    "\"salry\" in the question is a misspelling of the column employees_cleaned_v2.salary / managers_cleaned_v2.salary."
+   ],
+   "got": [
+    [
+     "E012",
+     "Pooja",
+     "D01",
+     "M01",
+     "ML Engineer",
+     90000,
+     2020
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-t07",
+   "cat": "typo",
+   "q": "Which departments are in Bangalore?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM departments_cleaned_v2 LIMIT 50;",
+   "assumptions": [
+    "Read \"Bangalore\" as \"Bengaluru\"."
+   ],
+   "notes": [
+    "\"Bangalore\" is another name for the value 'Bengaluru' in departments_cleaned_v2.location; filter on 'Bengaluru'."
+   ],
+   "got": [
+    [
+     "D01",
+     "Engineering",
+     "Bengaluru"
+    ],
+    [
+     "D02",
+     "HR",
+     "Mumbai"
+    ],
+    [
+     "D03",
+     "Finance",
+     "Bengaluru"
+    ],
+    [
+     "D04",
+     "Marketing",
+     "Delhi"
+    ],
+    [
+     "D05",
+     "Sales",
+     "Hyderabad"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-s01",
+   "cat": "synonym",
+   "q": "What is the total pay of the HR staff?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT SUM(departments_cleaned_v2.department_id) AS total_id FROM departments_cleaned_v2 WHERE departments_cleaned_v2.department_name = 'HR';",
+   "assumptions": [],
+   "notes": [
+    "\"pay\" refers to the column employees_cleaned_v2.salary.",
+    "\"staff\" means a employee (table employees_cleaned_v2)."
+   ],
+   "got": [
+    [
+     0.0
+    ]
+   ],
+   "error": "",
+   "engine": "Critic Agent (schema repair)",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-s02",
+   "cat": "synonym",
+   "q": "Headcount per department",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT department_name, COUNT(*) AS total_count FROM departments_cleaned_v2 GROUP BY department_name;",
+   "assumptions": [],
+   "notes": [
+    "\"headcount\" means the number of employees (COUNT of employee rows)."
+   ],
+   "got": [
+    [
+     "Engineering",
+     1
+    ],
+    [
+     "Finance",
+     1
+    ],
+    [
+     "HR",
+     1
+    ],
+    [
+     "Marketing",
+     1
+    ],
+    [
+     "Sales",
+     1
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-s03",
+   "cat": "synonym",
+   "q": "Who is the boss of Kavya?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT departments_cleaned_v2.* FROM departments_cleaned_v2 JOIN employees_cleaned_v2 ON departments_cleaned_v2.department_id = employees_cleaned_v2.department_id WHERE employees_cleaned_v2.employee_name = 'Kavya' LIMIT 50;",
+   "assumptions": [],
+   "notes": [
+    "\"boss\" means a manager (table managers_cleaned_v2)."
+   ],
+   "got": [
+    [
+     "D02",
+     "HR",
+     "Mumbai"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-s04",
+   "cat": "synonym",
+   "q": "When did Meera join?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT * FROM employees_cleaned_v2 WHERE employees_cleaned_v2.employee_name = 'Meera' LIMIT 50;",
+   "assumptions": [],
+   "notes": [
+    "\"join\" refers to the column employees_cleaned_v2.joining_year."
+   ],
+   "got": [
+    [
+     "E004",
+     "Meera",
+     "D02",
+     "M02",
+     "HR Executive",
+     55000,
+     2023
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-s05",
+   "cat": "synonym",
+   "q": "What is the spend on the CRM Automation project?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT * FROM projects_cleaned_v2 WHERE projects_cleaned_v2.project_name = 'CRM Automation' LIMIT 50;",
+   "assumptions": [],
+   "notes": [
+    "\"spend\" refers to the column projects_cleaned_v2.budget."
+   ],
+   "got": [
+    [
+     "P005",
+     "CRM Automation",
+     "D05",
+     "M05",
+     100000,
+     "Pending"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-s06",
+   "cat": "synonym",
+   "q": "Which team does Ishaan belong to?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT departments_cleaned_v2.* FROM departments_cleaned_v2 JOIN employees_cleaned_v2 ON departments_cleaned_v2.department_id = employees_cleaned_v2.department_id WHERE employees_cleaned_v2.employee_name = 'Ishaan' LIMIT 50;",
+   "assumptions": [],
+   "notes": [
+    "\"team\" means a department (table departments_cleaned_v2)."
+   ],
+   "got": [
+    [
+     "D04",
+     "Marketing",
+     "Delhi"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-s07",
+   "cat": "synonym",
+   "q": "List the workers hired in 2022",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM departments_cleaned_v2 LIMIT 50;",
+   "assumptions": [],
+   "notes": [
+    "\"hired\" refers to the column employees_cleaned_v2.joining_year.",
+    "\"workers\" means a employee (table employees_cleaned_v2)."
+   ],
+   "got": [
+    [
+     "D01",
+     "Engineering",
+     "Bengaluru"
+    ],
+    [
+     "D02",
+     "HR",
+     "Mumbai"
+    ],
+    [
+     "D03",
+     "Finance",
+     "Bengaluru"
+    ],
+    [
+     "D04",
+     "Marketing",
+     "Delhi"
+    ],
+    [
+     "D05",
+     "Sales",
+     "Hyderabad"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-s08",
+   "cat": "synonym",
+   "q": "What is the compensation of the Finance head?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM departments_cleaned_v2 WHERE departments_cleaned_v2.department_name = 'Finance' LIMIT 50;",
+   "assumptions": [],
+   "notes": [
+    "\"compensation\" refers to the column managers_cleaned_v2.salary.",
+    "\"head\" means a manager (table managers_cleaned_v2)."
+   ],
+   "got": [
+    [
+     "D03",
+     "Finance",
+     "Bengaluru"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-s09",
+   "cat": "synonym",
+   "q": "How many projects are ongoing?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT COUNT(*) AS total_count FROM projects_cleaned_v2;",
+   "assumptions": [
+    "Read \"ongoing\" as status = \"Active\"."
+   ],
+   "notes": [
+    "\"ongoing\" means projects_cleaned_v2.status = 'Active'."
+   ],
+   "got": [
+    [
+     6
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-c01",
+   "cat": "column",
+   "q": "What is the average salary?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT AVG(salary) AS avg_salary FROM employees_cleaned_v2;",
+   "assumptions": [
+    "Used employees_cleaned_v2.salary (managers_cleaned_v2 also has a salary column; name it in the question to use that instead)."
+   ],
+   "notes": [
+    "\"salary\" exists in several tables (employees_cleaned_v2, managers_cleaned_v2) and the question does not say which; use employees_cleaned_v2.salary only."
+   ],
+   "got": [
+    [
+     63583.333333333336
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-c02",
+   "cat": "column",
+   "q": "Who has the highest salary?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT MAX(salary) AS max_salary FROM employees_cleaned_v2 ORDER BY salary DESC;",
+   "assumptions": [
+    "Used employees_cleaned_v2.salary (managers_cleaned_v2 also has a salary column; name it in the question to use that instead)."
+   ],
+   "notes": [
+    "\"salary\" exists in several tables (employees_cleaned_v2, managers_cleaned_v2) and the question does not say which; use employees_cleaned_v2.salary only."
+   ],
+   "got": [
+    [
+     90000
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-c03",
+   "cat": "column",
+   "q": "How many people earn more than 100000?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT COUNT(*) AS total_count FROM managers_cleaned_v2;",
+   "assumptions": [
+    "Salary includes every table that has it (managers_cleaned_v2, employees_cleaned_v2)."
+   ],
+   "notes": [
+    "\"earn\" refers to the column managers_cleaned_v2.salary / employees_cleaned_v2.salary.",
+    "Both managers_cleaned_v2.salary and employees_cleaned_v2.salary hold salary values and the question covers everyone, so combine the rows of both tables (UNION ALL) before filtering or aggregating."
+   ],
+   "got": [
+    [
+     5
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-c04",
+   "cat": "column",
+   "q": "Show salaries in Engineering",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM departments_cleaned_v2 WHERE departments_cleaned_v2.department_name = 'Engineering' LIMIT 50;",
+   "assumptions": [
+    "Used employees_cleaned_v2.salary (managers_cleaned_v2 also has a salary column; name it in the question to use that instead)."
+   ],
+   "notes": [
+    "\"salary\" exists in several tables (employees_cleaned_v2, managers_cleaned_v2) and the question does not say which; use employees_cleaned_v2.salary only."
+   ],
+   "got": [
+    [
+     "D01",
+     "Engineering",
+     "Bengaluru"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-c05",
+   "cat": "column",
+   "q": "Which department has the largest budget?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT departments_cleaned_v2.* FROM departments_cleaned_v2 JOIN projects_cleaned_v2 ON departments_cleaned_v2.department_id = projects_cleaned_v2.department_id LIMIT 50;",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     "D01",
+     "Engineering",
+     "Bengaluru"
+    ],
+    [
+     "D01",
+     "Engineering",
+     "Bengaluru"
+    ],
+    [
+     "D02",
+     "HR",
+     "Mumbai"
+    ],
+    [
+     "D03",
+     "Finance",
+     "Bengaluru"
+    ],
+    [
+     "D04",
+     "Marketing",
+     "Delhi"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-v01",
+   "cat": "vague",
+   "q": "Who are the high earners?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM departments_cleaned_v2 LIMIT 50;",
+   "assumptions": [
+    "\"high earners\" was taken to mean earning more than the average salary of employees_cleaned_v2."
+   ],
+   "notes": [
+    "No threshold was given, so \"high earners\" means rows earning more than the average salary of employees_cleaned_v2 (compare with a subquery: salary > (SELECT AVG(salary) FROM employees_cleaned_v2))."
+   ],
+   "got": [
+    [
+     "D01",
+     "Engineering",
+     "Bengaluru"
+    ],
+    [
+     "D02",
+     "HR",
+     "Mumbai"
+    ],
+    [
+     "D03",
+     "Finance",
+     "Bengaluru"
+    ],
+    [
+     "D04",
+     "Marketing",
+     "Delhi"
+    ],
+    [
+     "D05",
+     "Sales",
+     "Hyderabad"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-v02",
+   "cat": "vague",
+   "q": "List the recent joiners",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM departments_cleaned_v2 LIMIT 50;",
+   "assumptions": [
+    "\"recent joiners\" was taken to mean joining_year = the most recent joining_year in the data."
+   ],
+   "notes": [
+    "\"joiners\" refers to the column employees_cleaned_v2.joining_year.",
+    "\"recent joiners\" means the rows whose joining_year equals the most recent value in the data (joining_year = (SELECT MAX(joining_year) FROM employees_cleaned_v2))."
+   ],
+   "got": [
+    [
+     "D01",
+     "Engineering",
+     "Bengaluru"
+    ],
+    [
+     "D02",
+     "HR",
+     "Mumbai"
+    ],
+    [
+     "D03",
+     "Finance",
+     "Bengaluru"
+    ],
+    [
+     "D04",
+     "Marketing",
+     "Delhi"
+    ],
+    [
+     "D05",
+     "Sales",
+     "Hyderabad"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-v03",
+   "cat": "vague",
+   "q": "Which are the big projects?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM projects_cleaned_v2 LIMIT 50;",
+   "assumptions": [
+    "\"big projects\" was taken to mean with budget above the average budget of projects_cleaned_v2."
+   ],
+   "notes": [
+    "No threshold was given, so \"big projects\" means rows with budget above the average budget of projects_cleaned_v2 (compare with a subquery: budget > (SELECT AVG(budget) FROM projects_cleaned_v2))."
+   ],
+   "got": [
+    [
+     "P001",
+     "AI Platform",
+     "D01",
+     "M01",
+     150000,
+     "Active"
+    ],
+    [
+     "P002",
+     "Employee Portal",
+     "D02",
+     "M02",
+     40000,
+     "Completed"
+    ],
+    [
+     "P003",
+     "Financial Dashboard",
+     "D03",
+     "M03",
+     60000,
+     "Active"
+    ],
+    [
+     "P004",
+     "Digital Campaign",
+     "D04",
+     "M04",
+     80000,
+     "Active"
+    ],
+    [
+     "P005",
+     "CRM Automation",
+     "D05",
+     "M05",
+     100000,
+     "Pending"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-v04",
+   "cat": "vague",
+   "q": "Which departments are small?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM departments_cleaned_v2;",
+   "assumptions": [
+    "\"departments are small\" was measured by number of employees (below average)."
+   ],
+   "notes": [
+    "\"departments are small\" means departments whose number of employees is below the average number of employees per department."
+   ],
+   "got": [
+    [
+     "D01",
+     "Engineering",
+     "Bengaluru"
+    ],
+    [
+     "D02",
+     "HR",
+     "Mumbai"
+    ],
+    [
+     "D03",
+     "Finance",
+     "Bengaluru"
+    ],
+    [
+     "D04",
+     "Marketing",
+     "Delhi"
+    ],
+    [
+     "D05",
+     "Sales",
+     "Hyderabad"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-v05",
+   "cat": "vague",
+   "q": "Show the low earners",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM departments_cleaned_v2 LIMIT 50;",
+   "assumptions": [
+    "\"low earners\" was taken to mean earning less than the average salary of employees_cleaned_v2."
+   ],
+   "notes": [
+    "No threshold was given, so \"low earners\" means rows earning less than the average salary of employees_cleaned_v2 (compare with a subquery: salary < (SELECT AVG(salary) FROM employees_cleaned_v2))."
+   ],
+   "got": [
+    [
+     "D01",
+     "Engineering",
+     "Bengaluru"
+    ],
+    [
+     "D02",
+     "HR",
+     "Mumbai"
+    ],
+    [
+     "D03",
+     "Finance",
+     "Bengaluru"
+    ],
+    [
+     "D04",
+     "Marketing",
+     "Delhi"
+    ],
+    [
+     "D05",
+     "Sales",
+     "Hyderabad"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-v06",
+   "cat": "vague",
+   "q": "Which is the top department?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM departments_cleaned_v2 ORDER BY department_id DESC LIMIT 50;",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     "D05",
+     "Sales",
+     "Hyderabad"
+    ],
+    [
+     "D04",
+     "Marketing",
+     "Delhi"
+    ],
+    [
+     "D03",
+     "Finance",
+     "Bengaluru"
+    ],
+    [
+     "D02",
+     "HR",
+     "Mumbai"
+    ],
+    [
+     "D01",
+     "Engineering",
+     "Bengaluru"
+    ]
+   ],
+   "error": "",
+   "engine": "Critic Agent (schema repair)",
+   "seconds": 0.0
+  },
+  {
+   "id": "amb-v07",
+   "cat": "vague",
+   "q": "Who are the longest-serving employees?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM employees_cleaned_v2 LIMIT 50;",
+   "assumptions": [
+    "\"longest-serving employees\" was taken to mean joining_year = the earliest joining_year in the data."
+   ],
+   "notes": [
+    "\"longest-serving employees\" means the rows whose joining_year equals the earliest value in the data (joining_year = (SELECT MIN(joining_year) FROM employees_cleaned_v2))."
+   ],
+   "got": [
+    [
+     "E001",
+     "Arjun",
+     "D01",
+     "M01",
+     "Software Engineer",
+     75000,
+     2022
+    ],
+    [
+     "E002",
+     "Ananya",
+     "D01",
+     "M01",
+     "Data Scientist",
+     85000,
+     2021
+    ],
+    [
+     "E003",
+     "Rohan",
+     "D01",
+     "M01",
+     "Intern",
+     25000,
+     2025
+    ],
+    [
+     "E004",
+     "Meera",
+     "D02",
+     "M02",
+     "HR Executive",
+     55000,
+     2023
+    ],
+    [
+     "E005",
+     "Kavya",
+     "D02",
+     "M02",
+     "Recruiter",
+     60000,
+     2022
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "messy-01",
+   "cat": "messy",
+   "q": "How many employees are there?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT COUNT(*) AS total_count FROM employees;",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     12
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "messy-02",
+   "cat": "messy",
+   "q": "What is the total salary of Engineering employees?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT SUM(employees.salary) AS total_salary FROM employees JOIN departments ON employees.department_id = departments.department_id WHERE departments.department_name = 'Engineering';",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     275000
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "messy-03",
+   "cat": "messy",
+   "q": "List the active projects",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT * FROM projects WHERE projects.status = 'Active' LIMIT 50;",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     "P001",
+     "AI Platform",
+     "D01",
+     "M01",
+     150000,
+     "Active",
+     "2024-01-15"
+    ],
+    [
+     "P003",
+     "Financial Dashboard",
+     "D03",
+     "M03",
+     60000,
+     "Active",
+     "2024-06-10"
+    ],
+    [
+     "P004",
+     "Digital Campaign",
+     "D04",
+     "M04",
+     80000,
+     "Active",
+     "2025-02-20"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "messy-04",
+   "cat": "messy",
+   "q": "Which departments are located in Bengaluru?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT * FROM departments WHERE departments.location = 'Bengaluru' LIMIT 50;",
+   "assumptions": [],
+   "notes": [
+    "\"located\" refers to the column departments.location."
+   ],
+   "got": [
+    [
+     "D01",
+     "Engineering",
+     "Bengaluru"
+    ],
+    [
+     "D03",
+     "Finance",
+     "Bengaluru"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "messy-05",
+   "cat": "messy",
+   "q": "What is the total budget of completed projects?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT SUM(budget) AS total_budget FROM projects WHERE projects.status = 'Completed';",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     160000
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "messy-06",
+   "cat": "messy",
+   "q": "Which projects started in 2024?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM projects LIMIT 50;",
+   "assumptions": [],
+   "notes": [
+    "\"started\" refers to the column projects.start_date."
+   ],
+   "got": [
+    [
+     "P001",
+     "AI Platform",
+     "D01",
+     "M01",
+     150000,
+     "Active",
+     "2024-01-15"
+    ],
+    [
+     "P002",
+     "Employee Portal",
+     "D02",
+     "M02",
+     40000,
+     "Completed",
+     "2023-03-01"
+    ],
+    [
+     "P003",
+     "Financial Dashboard",
+     "D03",
+     "M03",
+     60000,
+     "Active",
+     "2024-06-10"
+    ],
+    [
+     "P004",
+     "Digital Campaign",
+     "D04",
+     "M04",
+     80000,
+     "Active",
+     "2025-02-20"
+    ],
+    [
+     "P005",
+     "CRM Automation",
+     "D05",
+     "M05",
+     100000,
+     "Pending",
+     "2025-08-05"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "messy-07",
+   "cat": "messy",
+   "q": "What is the average salary in Sales?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT AVG(employees.salary) AS avg_salary FROM employees JOIN departments ON employees.department_id = departments.department_id WHERE departments.department_name = 'Sales';",
+   "assumptions": [
+    "Used employees.salary (managers also has a salary column; name it in the question to use that instead)."
+   ],
+   "notes": [
+    "\"salary\" exists in several tables (employees, managers) and the question does not say which; use employees.salary only."
+   ],
+   "got": [
+    [
+     59000.0
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "messy-08",
+   "cat": "messy",
+   "q": "Which employees joined before 2022?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM employees LIMIT 50;",
+   "assumptions": [],
+   "notes": [
+    "\"joined\" refers to the column employees.joining_year."
+   ],
+   "got": [
+    [
+     "E001",
+     "Arjun",
+     "D01",
+     "M01",
+     "Software Engineer",
+     75000,
+     2022,
+     "98450-11111"
+    ],
+    [
+     "E002",
+     "Ananya",
+     "D01",
+     "M01",
+     "Data Scientist",
+     85000,
+     2021,
+     NaN
+    ],
+    [
+     "E003",
+     "Rohan",
+     "D01",
+     "M01",
+     "Intern",
+     25000,
+     2025,
+     NaN
+    ],
+    [
+     "E004",
+     "Meera",
+     "D02",
+     "M02",
+     "HR Executive",
+     55000,
+     2023,
+     NaN
+    ],
+    [
+     "E005",
+     "Kavya",
+     "D02",
+     "M02",
+     "Recruiter",
+     60000,
+     2022,
+     "98450-22222"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "messy-09",
+   "cat": "messy",
+   "q": "Which project started first?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT * FROM projects LIMIT 50;",
+   "assumptions": [],
+   "notes": [
+    "\"started\" refers to the column projects.start_date."
+   ],
+   "got": [
+    [
+     "P001",
+     "AI Platform",
+     "D01",
+     "M01",
+     150000,
+     "Active",
+     "2024-01-15"
+    ],
+    [
+     "P002",
+     "Employee Portal",
+     "D02",
+     "M02",
+     40000,
+     "Completed",
+     "2023-03-01"
+    ],
+    [
+     "P003",
+     "Financial Dashboard",
+     "D03",
+     "M03",
+     60000,
+     "Active",
+     "2024-06-10"
+    ],
+    [
+     "P004",
+     "Digital Campaign",
+     "D04",
+     "M04",
+     80000,
+     "Active",
+     "2025-02-20"
+    ],
+    [
+     "P005",
+     "CRM Automation",
+     "D05",
+     "M05",
+     100000,
+     "Pending",
+     "2025-08-05"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "messy-10",
+   "cat": "messy",
+   "q": "What is Arjun's designation?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT designation FROM employees WHERE employees.employee_name = 'Arjun' LIMIT 50;",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     "Software Engineer"
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "messy-11",
+   "cat": "messy",
+   "q": "How many projects have a budget above 100000?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT COUNT(*) AS total_count FROM projects WHERE projects.budget > 100000;",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     2
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "messy-12",
+   "cat": "messy",
+   "q": "What is the total budget for each status?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT status, SUM(budget) AS total_budget FROM projects GROUP BY status;",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     "Active",
+     290000
+    ],
+    [
+     "Completed",
+     160000
+    ],
+    [
+     "Pending",
+     100000
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "messy-13",
+   "cat": "messy",
+   "q": "Which manager has the highest salary?",
+   "pass": true,
+   "outcome": "done",
+   "sql": "SELECT manager_name, salary FROM managers ORDER BY salary DESC LIMIT 1;",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     "Rahul Sharma",
+     120000
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  },
+  {
+   "id": "messy-14",
+   "cat": "messy",
+   "q": "How many employees have a phone number on record?",
+   "pass": false,
+   "outcome": "done",
+   "sql": "SELECT COUNT(*) AS total_count FROM employees;",
+   "assumptions": [],
+   "notes": [],
+   "got": [
+    [
+     12
+    ]
+   ],
+   "error": "",
+   "engine": "Offline Semantic CoP Compiler",
+   "seconds": 0.0
+  }
+ ]
+}

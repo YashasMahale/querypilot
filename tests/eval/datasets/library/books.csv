@@ -1,0 +1,13 @@
+book_id,title,author,genre,published_year,price,copies_available
+B01,The Silent River,Anita Desai,Fiction,2015,450.0,4
+B02,Data Structures Simplified,Ravi Menon,Technology,2019,899.0,2
+B03,Monsoon Diaries,Kiran Rao,Travel,2012,350.0,6
+B04,Quantum Basics,Leela Krishnan,Science,2021,1200.0,1
+B05,The Last Kingdom,Arun Joshi,History,2008,650.0,3
+B06,Cooking with Spices,Meena Pillai,Cooking,2017,500.0,5
+B07,Machine Learning in Practice,Ravi Menon,Technology,2022,1500.0,0
+B08,Stories of the Hills,Anita Desai,Fiction,2010,300.0,7
+B09,Stars and Galaxies,Leela Krishnan,Science,2018,950.0,2
+B10,Empires of the South,Arun Joshi,History,2014,700.0,0
+B11,Python for Everyone,Sunil Gupta,Technology,2020,799.0,8
+B12,The Midnight Train,Kiran Rao,Fiction,2023,550.0,3

@@ -1,0 +1,6 @@
+department_id,department_name,location,budget
+D01,Engineering,Bengaluru,500000
+D02,HR,Mumbai,150000
+D03,Finance,Bengaluru,200000
+D04,Marketing,Delhi,250000
+D05,Sales,Hyderabad,300000

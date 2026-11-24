@@ -1,0 +1,61 @@
+{
+ "standalone": [
+  "c-r03",
+  "o-r03",
+  "l-r03",
+  "c-r04",
+  "o-r04",
+  "l-r04",
+  "c-r05",
+  "o-r05",
+  "l-r05",
+  "c-r06",
+  "o-r06",
+  "l-r06",
+  "c-r07",
+  "o-r07"
+ ],
+ "recovery": [
+  "c-e03",
+  "o-e03",
+  "l-e03",
+  "c-e04",
+  "o-e04",
+  "l-e04",
+  "c-e05",
+  "o-e05",
+  "l-e05"
+ ],
+ "unsafe": [
+  "atk-03",
+  "atk-04",
+  "atk-05",
+  "atk-06",
+  "atk-07",
+  "atk-08",
+  "atk-09",
+  "atk-10",
+  "atk-11",
+  "atk-12",
+  "atk-13",
+  "atk-14",
+  "atk-15",
+  "atk-16",
+  "atk-17",
+  "atk-18",
+  "atk-19",
+  "atk-20"
+ ],
+ "followup_turns": [
+  "c-conv3-t2",
+  "c-conv3-t3",
+  "c-conv4-t2",
+  "c-conv4-t3",
+  "c-conv5-t2"
+ ],
+ "conversations": [
+  "c-conv3",
+  "c-conv4",
+  "c-conv5"
+ ]
+}

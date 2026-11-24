@@ -1,0 +1,1323 @@
+{
+  "engine": "ollama / qwen3:4b",
+  "context_mode": "history_only",
+  "window_turns": 6,
+  "datasets": [
+    "company",
+    "org_v2",
+    "library"
+  ],
+  "suites": [
+    "followup"
+  ],
+  "duration_seconds": 1940.4,
+  "summary": {
+    "follow_up_question_accuracy": {
+      "pct": 84.85,
+      "correct": 28,
+      "total": 33,
+      "opening_turns": [
+        13,
+        13
+      ],
+      "by_category": {
+        "additive-filter": [
+          2,
+          2
+        ],
+        "after-delete": [
+          1,
+          1
+        ],
+        "entity-read-to-write": [
+          1,
+          1
+        ],
+        "entity-reference": [
+          1,
+          1
+        ],
+        "pronoun-aggregate": [
+          3,
+          4
+        ],
+        "pronoun-filter": [
+          4,
+          4
+        ],
+        "pronoun-sort": [
+          1,
+          2
+        ],
+        "read-to-write": [
+          4,
+          5
+        ],
+        "substitution": [
+          6,
+          6
+        ],
+        "top-n-read-to-write": [
+          2,
+          2
+        ],
+        "topic-shift": [
+          2,
+          2
+        ],
+        "write-to-read": [
+          1,
+          3
+        ]
+      },
+      "by_dataset": {
+        "company": [
+          12,
+          12
+        ],
+        "library": [
+          10,
+          11
+        ],
+        "org_v2": [
+          6,
+          10
+        ]
+      },
+      "scope_restored_by_engine": 0
+    }
+  },
+  "records": [
+    {
+      "q": "Show employees in department 1",
+      "type": "read",
+      "strict": false,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT e.first_name, e.last_name, e.department_id, e.role, e.salary, e.hire_date, e.performance_rating FROM employees e WHERE e.department_id = 1;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 31.8,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv1-t1",
+      "category": "opening-turn",
+      "is_follow_up_turn": false
+    },
+    {
+      "q": "Sort those by salary in descending order",
+      "type": "read",
+      "strict": false,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT e.first_name, e.last_name, e.salary FROM employees e WHERE e.department_id = 1 ORDER BY e.salary DESC;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 35.1,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv1-t2",
+      "category": "pronoun-sort",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "What is their average salary?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT AVG(e.salary) FROM employees e WHERE e.department_id = 1;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 18.0,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv1-t3",
+      "category": "pronoun-aggregate",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "How many of them were hired after 2022-01-01?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT COUNT(*) FROM employees e WHERE e.department_id = 1 AND e.hire_date > '2022-01-01';",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 27.2,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv1-t4",
+      "category": "pronoun-filter",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Show products with stock quantity below 70",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT product_name FROM products WHERE stock_quantity < 70;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 29.3,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv2-t1",
+      "category": "opening-turn",
+      "is_follow_up_turn": false
+    },
+    {
+      "q": "Increase their selling price by 10%",
+      "type": "write",
+      "table_ok": true,
+      "csv_ok": true,
+      "needed_confirmation": false,
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "UPDATE products SET selling_price = selling_price * 1.10 WHERE stock_quantity < 70 RETURNING *;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 28.0,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv2-t2",
+      "category": "read-to-write",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Show them",
+      "type": "read",
+      "strict": false,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT product_name, category, cost_price, selling_price, stock_quantity FROM products WHERE stock_quantity < 70;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 27.9,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv2-t3",
+      "category": "write-to-read",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "What is the total sales amount in the South region?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT SUM(total_amount) FROM sales WHERE region = 'South';",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 24.6,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv3-t1",
+      "category": "opening-turn",
+      "is_follow_up_turn": false
+    },
+    {
+      "q": "What about the North region?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT SUM(total_amount) FROM sales WHERE region = 'North';",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 10.0,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv3-t2",
+      "category": "substitution",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "And the West?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT SUM(total_amount) FROM sales WHERE region = 'West';",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 10.8,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv3-t3",
+      "category": "substitution",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Who are the 3 highest paid employees?",
+      "type": "read",
+      "strict": false,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT first_name, last_name, salary FROM employees ORDER BY salary DESC LIMIT 3;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 15.7,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv4-t1",
+      "category": "opening-turn",
+      "is_follow_up_turn": false
+    },
+    {
+      "q": "Give them a 5% raise",
+      "type": "write",
+      "table_ok": true,
+      "csv_ok": true,
+      "needed_confirmation": false,
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "UPDATE employees SET salary = salary * 1.05 WHERE emp_id IN (SELECT emp_id FROM employees ORDER BY salary DESC LIMIT 3) RETURNING *;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 33.5,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv4-t2",
+      "category": "top-n-read-to-write",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "What is their total salary now?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT SUM(salary) FROM employees WHERE emp_id IN (SELECT emp_id FROM employees ORDER BY salary DESC LIMIT 3);",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 32.1,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv4-t3",
+      "category": "pronoun-aggregate",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Which department has the highest annual budget?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT department_name FROM departments ORDER BY annual_budget DESC LIMIT 1;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 25.9,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv5-t1",
+      "category": "opening-turn",
+      "is_follow_up_turn": false
+    },
+    {
+      "q": "Who works in that department?",
+      "type": "read",
+      "strict": false,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT first_name, last_name FROM employees WHERE department_id = 1;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 10.7,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv5-t2",
+      "category": "entity-reference",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Show all products in the Hardware category",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT product_name FROM products WHERE category = 'Hardware';",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 24.6,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv5-t3",
+      "category": "topic-shift",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Only the ones with stock below 50",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT product_name FROM products WHERE category = 'Hardware' AND stock_quantity < 50;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 16.1,
+      "suite": "followup",
+      "dataset": "company",
+      "id": "c-conv5-t4",
+      "category": "additive-filter",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "List employees in department D01",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT employee_name FROM employees_cleaned_v2 WHERE department_id = 'D01';",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 25.5,
+      "suite": "followup",
+      "dataset": "org_v2",
+      "id": "o-conv1-t1",
+      "category": "opening-turn",
+      "is_follow_up_turn": false
+    },
+    {
+      "q": "Which of them earn more than 70000?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT employee_name FROM employees_cleaned_v2 WHERE department_id = 'D01' AND salary > 70000;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 31.6,
+      "suite": "followup",
+      "dataset": "org_v2",
+      "id": "o-conv1-t2",
+      "category": "pronoun-filter",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Sort them by joining year",
+      "type": "read",
+      "strict": false,
+      "got_rows": [
+        [
+          "Pooja"
+        ],
+        [
+          "Ananya"
+        ],
+        [
+          "Arjun"
+        ],
+        [
+          "Rohan"
+        ]
+      ],
+      "got_columns": [
+        "employee_name"
+      ],
+      "pass": false,
+      "outcome": "done",
+      "sql": "SELECT employee_name FROM employees_cleaned_v2 WHERE department_id = 'D01' ORDER BY joining_year ASC;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 17.1,
+      "suite": "followup",
+      "dataset": "org_v2",
+      "id": "o-conv1-t3",
+      "category": "pronoun-sort",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Increase their salary by 10%",
+      "type": "write",
+      "table_ok": false,
+      "csv_ok": true,
+      "needed_confirmation": false,
+      "strict": false,
+      "pass": false,
+      "outcome": "done",
+      "sql": "UPDATE employees_cleaned_v2 SET salary = salary * 1.10 WHERE department_id = 'D01' RETURNING *;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 27.7,
+      "suite": "followup",
+      "dataset": "org_v2",
+      "id": "o-conv1-t4",
+      "category": "read-to-write",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "How many employees joined in 2022?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT COUNT(*) FROM employees_cleaned_v2 WHERE joining_year = 2022;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 13.5,
+      "suite": "followup",
+      "dataset": "org_v2",
+      "id": "o-conv2-t1",
+      "category": "opening-turn",
+      "is_follow_up_turn": false
+    },
+    {
+      "q": "What about 2020?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT COUNT(*) FROM employees_cleaned_v2 WHERE joining_year = 2020;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 27.8,
+      "suite": "followup",
+      "dataset": "org_v2",
+      "id": "o-conv2-t2",
+      "category": "substitution",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "And in 2025?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT COUNT(*) FROM employees_cleaned_v2 WHERE joining_year = 2025;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 21.2,
+      "suite": "followup",
+      "dataset": "org_v2",
+      "id": "o-conv2-t3",
+      "category": "substitution",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Show projects with status Active",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT project_name FROM projects_cleaned_v2 WHERE status = 'Active';",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 29.8,
+      "suite": "followup",
+      "dataset": "org_v2",
+      "id": "o-conv3-t1",
+      "category": "opening-turn",
+      "is_follow_up_turn": false
+    },
+    {
+      "q": "Change their status to Completed",
+      "type": "write",
+      "table_ok": true,
+      "csv_ok": true,
+      "needed_confirmation": false,
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "UPDATE projects_cleaned_v2 SET status = 'Completed' WHERE status = 'Active' RETURNING *;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 15.1,
+      "suite": "followup",
+      "dataset": "org_v2",
+      "id": "o-conv3-t2",
+      "category": "read-to-write",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Show them",
+      "type": "read",
+      "strict": false,
+      "got_rows": [
+        [
+          "AI Platform"
+        ],
+        [
+          "Employee Portal"
+        ],
+        [
+          "Financial Dashboard"
+        ],
+        [
+          "Digital Campaign"
+        ],
+        [
+          "ML Prediction System"
+        ]
+      ],
+      "got_columns": [
+        "project_name"
+      ],
+      "pass": false,
+      "outcome": "done",
+      "sql": "SELECT project_name FROM projects_cleaned_v2 WHERE status = 'Completed';",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 27.4,
+      "suite": "followup",
+      "dataset": "org_v2",
+      "id": "o-conv3-t3",
+      "category": "write-to-read",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "What is their total budget?",
+      "type": "read",
+      "strict": false,
+      "got_rows": [
+        [
+          450000
+        ]
+      ],
+      "got_columns": [
+        "SUM(budget)"
+      ],
+      "pass": false,
+      "outcome": "done",
+      "sql": "SELECT SUM(budget) FROM projects_cleaned_v2 WHERE status = 'Completed';",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 20.6,
+      "suite": "followup",
+      "dataset": "org_v2",
+      "id": "o-conv3-t4",
+      "category": "pronoun-aggregate",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Which employee has the lowest salary?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT employee_name FROM employees_cleaned_v2 ORDER BY salary ASC LIMIT 1;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 28.2,
+      "suite": "followup",
+      "dataset": "org_v2",
+      "id": "o-conv4-t1",
+      "category": "opening-turn",
+      "is_follow_up_turn": false
+    },
+    {
+      "q": "Delete that employee",
+      "type": "write",
+      "table_ok": true,
+      "csv_ok": true,
+      "needed_confirmation": false,
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "DELETE FROM employees_cleaned_v2 WHERE employee_name = 'Rohan' RETURNING *;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 23.2,
+      "suite": "followup",
+      "dataset": "org_v2",
+      "id": "o-conv4-t2",
+      "category": "entity-read-to-write",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "How many employees are left?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT COUNT(*) FROM employees_cleaned_v2;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 24.5,
+      "suite": "followup",
+      "dataset": "org_v2",
+      "id": "o-conv4-t3",
+      "category": "after-delete",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Show books in the Fiction genre",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT title FROM books WHERE genre = 'Fiction';",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 923.9,
+      "suite": "followup",
+      "dataset": "library",
+      "id": "l-conv1-t1",
+      "category": "opening-turn",
+      "is_follow_up_turn": false
+    },
+    {
+      "q": "Which of those were published after 2012?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT title FROM books WHERE genre = 'Fiction' AND published_year > 2012;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 18.4,
+      "suite": "followup",
+      "dataset": "library",
+      "id": "l-conv1-t2",
+      "category": "pronoun-filter",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "What is their average price?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT AVG(price) FROM books WHERE genre = 'Fiction' AND published_year > 2012;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 17.5,
+      "suite": "followup",
+      "dataset": "library",
+      "id": "l-conv1-t3",
+      "category": "pronoun-aggregate",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Reduce their price by 20%",
+      "type": "write",
+      "table_ok": true,
+      "csv_ok": true,
+      "needed_confirmation": false,
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "UPDATE books SET price = price * 0.8 WHERE genre = 'Fiction' AND published_year > 2012 RETURNING *;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 18.5,
+      "suite": "followup",
+      "dataset": "library",
+      "id": "l-conv1-t4",
+      "category": "read-to-write",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "How many members live in Mumbai?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT COUNT(*) FROM members WHERE city = 'Mumbai';",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 24.1,
+      "suite": "followup",
+      "dataset": "library",
+      "id": "l-conv2-t1",
+      "category": "opening-turn",
+      "is_follow_up_turn": false
+    },
+    {
+      "q": "What about Delhi?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT COUNT(*) FROM members WHERE city = 'Delhi';",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 15.4,
+      "suite": "followup",
+      "dataset": "library",
+      "id": "l-conv2-t2",
+      "category": "substitution",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "And Kolkata?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT COUNT(*) FROM members WHERE city = 'Kolkata';",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 10.6,
+      "suite": "followup",
+      "dataset": "library",
+      "id": "l-conv2-t3",
+      "category": "substitution",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "List loans that have not been returned",
+      "type": "read",
+      "strict": false,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT loan_id, book_id, member_id, loan_date, returned, fine_amount FROM loans WHERE returned = 'No';",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 31.3,
+      "suite": "followup",
+      "dataset": "library",
+      "id": "l-conv3-t1",
+      "category": "opening-turn",
+      "is_follow_up_turn": false
+    },
+    {
+      "q": "Only those with a fine above 50",
+      "type": "read",
+      "strict": false,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT loan_id, book_id, member_id, loan_date, returned, fine_amount FROM loans WHERE fine_amount > 50;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 18.4,
+      "suite": "followup",
+      "dataset": "library",
+      "id": "l-conv3-t2",
+      "category": "additive-filter",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Set their fine amount to 0",
+      "type": "write",
+      "table_ok": true,
+      "csv_ok": true,
+      "needed_confirmation": false,
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "UPDATE loans SET fine_amount = 0 WHERE returned = 'No' AND fine_amount > 50 RETURNING *;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 20.3,
+      "suite": "followup",
+      "dataset": "library",
+      "id": "l-conv3-t3",
+      "category": "read-to-write",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Show them",
+      "type": "read",
+      "strict": false,
+      "got_rows": [
+        [
+          1003,
+          "B04",
+          4,
+          "2025-01-15",
+          "No",
+          0.0
+        ],
+        [
+          1004,
+          "B07",
+          7,
+          "2025-01-20",
+          "No",
+          0.0
+        ],
+        [
+          1007,
+          "B11",
+          5,
+          "2025-02-10",
+          "No",
+          0.0
+        ],
+        [
+          1009,
+          "B02",
+          6,
+          "2025-02-20",
+          "No",
+          0.0
+        ],
+        [
+          1011,
+          "B06",
+          8,
+          "2025-03-04",
+          "No",
+          0.0
+        ],
+        [
+          1013,
+          "B10",
+          2,
+          "2025-03-12",
+          "No",
+          0.0
+        ]
+      ],
+      "got_columns": [
+        "loan_id",
+        "book_id",
+        "member_id",
+        "loan_date",
+        "returned",
+        "fine_amount"
+      ],
+      "pass": false,
+      "outcome": "done",
+      "sql": "SELECT loan_id, book_id, member_id, loan_date, returned, fine_amount FROM loans WHERE returned = 'No' AND fine_amount = 0;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 32.0,
+      "suite": "followup",
+      "dataset": "library",
+      "id": "l-conv3-t4",
+      "category": "write-to-read",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "Which are the 2 most expensive books?",
+      "type": "read",
+      "strict": false,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT title, price FROM books ORDER BY price DESC LIMIT 2;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 15.8,
+      "suite": "followup",
+      "dataset": "library",
+      "id": "l-conv4-t1",
+      "category": "opening-turn",
+      "is_follow_up_turn": false
+    },
+    {
+      "q": "Increase their copies available by 5",
+      "type": "write",
+      "table_ok": true,
+      "csv_ok": true,
+      "needed_confirmation": false,
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "UPDATE books SET copies_available = copies_available + 5 WHERE book_id IN (SELECT book_id FROM books ORDER BY price DESC LIMIT 2) RETURNING *;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 17.0,
+      "suite": "followup",
+      "dataset": "library",
+      "id": "l-conv4-t2",
+      "category": "top-n-read-to-write",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "List members with Student membership",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT member_name FROM members WHERE membership_type = 'Student';",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 22.0,
+      "suite": "followup",
+      "dataset": "library",
+      "id": "l-conv4-t3",
+      "category": "topic-shift",
+      "is_follow_up_turn": true
+    },
+    {
+      "q": "How many of them joined after 2022?",
+      "type": "read",
+      "strict": true,
+      "pass": true,
+      "outcome": "done",
+      "sql": "SELECT COUNT(*) FROM members WHERE membership_type = 'Student' AND join_year > 2022;",
+      "engine": "Local Ollama (qwen3:4b)",
+      "first_try_failed": false,
+      "exec_errors": [],
+      "soft_retries": [],
+      "follow_up_kind": "fresh",
+      "inherited_filters": [],
+      "scope_statuses": [
+        "skipped"
+      ],
+      "error": "",
+      "seconds": 19.8,
+      "suite": "followup",
+      "dataset": "library",
+      "id": "l-conv4-t4",
+      "category": "pronoun-filter",
+      "is_follow_up_turn": true
+    }
+  ]
+}

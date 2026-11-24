@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QueryPilot - Mounted Tables Preview</title>
+  <style>
+    :root {
+      --bg-base: #0B0F17;
+      --bg-surface: #131B2B;
+      --bg-card: #182234;
+      --bg-hover: #223049;
+      --border: #26354D;
+      --border-light: #334460;
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+      --primary: #3B82F6;
+      --primary-hover: #2563EB;
+      --accent: #6366F1;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #FFFFFF;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-back {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-light);
+    }
+
+    .btn-back:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      color: var(--text-main);
+      background-color: var(--bg-hover);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      font-family: var(--font-mono);
+    }
+
+    .badge-primary { background: rgba(59, 130, 246, 0.15); color: #60A5FA; border: 1px solid rgba(59, 130, 246, 0.3); }
+    .badge-success { background: rgba(16, 185, 129, 0.15); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-dim     { background: rgba(100, 116, 139, 0.15); color: #94A3B8; border: 1px solid rgba(100, 116, 139, 0.25); }
+
+    main {
+      flex: 1;
+      padding: 24px 32px 48px;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .table-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .table-pill {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .table-pill:hover, .table-pill.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .table-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 28px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .table-card-header {
+      padding: 14px 20px;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .table-card-title {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .columns-bar {
+      padding: 10px 20px;
+      background-color: rgba(15, 23, 42, 0.5);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .col-chip {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: #CBD5E1;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .col-chip .col-type {
+      color: var(--text-dim);
+      font-size: 9px;
+      text-transform: uppercase;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      max-height: 480px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      font-family: var(--font-mono);
+    }
+
+    td {
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(51, 68, 96, 0.3);
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    tr:nth-child(even) td {
+      background-color: rgba(24, 34, 52, 0.4);
+    }
+
+    tr:hover td {
+      background-color: var(--bg-hover);
+    }
+
+    .badge-json { background: rgba(124, 58, 237, 0.15); color: #C4B5FD; border: 1px solid #6D28D9; }
+    td.long-val { max-width: 360px; cursor: help; }
+    .lock-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; margin-left: 2px; padding: 0;
+      border: 1px solid #334155; border-radius: 4px;
+      background: transparent; color: #64748B; cursor: pointer;
+    }
+    .lock-btn:hover { color: #F1F5F9; border-color: #64748B; }
+    .lock-btn svg { width: 11px; height: 11px; }
+    .col-chip.locked { border-color: #B45309; background: rgba(217, 119, 6, 0.12); }
+    .col-chip.locked .lock-btn { color: #F59E0B; border-color: #B45309; }
+    th.locked-col { color: #F59E0B; }
+    .locked-val { color: #D97706; font-style: italic; font-size: 11px; }
+    .lock-note { font-size: 11px; color: #64748B; margin-left: 8px; }
+    .null-val {
+      color: var(--text-dim);
+      font-style: italic;
+      font-size: 11px;
+    }
+
+    .table-footer {
+      padding: 10px 20px;
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    .empty-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+      opacity: 0.7;
+    }
+
+    .empty-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .empty-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin: 0 auto 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo">QP</div>
+      <div>
+        <span class="brand-title">QueryPilot</span>
+        <span class="brand-subtitle">Mounted Tables & Top Rows Preview</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="/" class="btn btn-back">
+        <span>← Back to Query Assistant</span>
+      </a>
+      <button class="btn btn-secondary" onclick="loadTables()">
+        <span>↻ Refresh</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div>
+        <div class="page-title">
+          <span>Mounted Database Tables</span>
+          <span class="badge badge-primary" id="total-tables-badge">0 Tables</span>
+          <span class="badge badge-success" id="total-rows-badge">0 Total Rows</span>
+        </div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+          Direct inspection of all mounted SQLite relational datasets and top preview rows.
+        </div>
+      </div>
+      <div>
+        <button class="btn btn-secondary" onclick="loadDemoData()">Load Demo Datasets</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('csv-file-input').click()">+ Upload CSV / JSON</button>
+        <input type="file" id="csv-file-input" multiple accept=".csv,.json,.jsonl,.ndjson" style="display:none" onchange="uploadCSV(event)">
+      </div>
+    </div>
+
+    <!-- Quick Filter Pills -->
+    <div class="table-pills" id="table-pills"></div>
+
+    <!-- Tables Container -->
+    <div id="tables-container">
+      <div class="empty-state" id="loading-state">
+        <div class="empty-icon">⏳</div>
+        <div class="empty-title">Loading Mounted Tables...</div>
+        <div class="empty-desc">Querying SQLite database schemas and extracting top rows.</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let mountedTablesData = [];
+    const LOCK_ICON = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 14 8.5v5A1.5 1.5 0 0 1 12.5 15h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7H4zm1.5 0h5V5a2.5 2.5 0 0 0-5 0v2z"/></svg>';
+    const UNLOCK_ICON = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11 5a2.5 2.5 0 0 0-5 0v2h6.5A1.5 1.5 0 0 1 14 8.5v5A1.5 1.5 0 0 1 12.5 15h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7H4.5V5a4 4 0 0 1 8 0h-1.5z"/></svg>';
+
+    async function toggleColumnLock(btn) {
+      const table = btn.dataset.table;
+      const column = btn.dataset.column;
+      const lock = btn.dataset.lock === "true";
+      try {
+        const res = await fetch("/api/v1/columns/lock", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ table: table, column: column, locked: lock })
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.detail || "Request failed");
+        }
+        loadTables();
+      } catch (err) {
+        alert("Could not change the lock: " + err.message);
+      }
+    }
+    let activeFilter = "ALL";
+
+    async function loadTables() {
+      const container = document.getElementById("tables-container");
+      try {
+        const res = await fetch("/api/v1/tables/preview?limit=15");
+        const json = await res.json();
+        mountedTablesData = json.tables || [];
+        renderAll();
+      } catch (err) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">⚠️</div>
+            <div class="empty-title">Failed to Load Tables</div>
+            <div class="empty-desc">${err.message}</div>
+            <button class="btn btn-primary" onclick="loadTables()">Retry</button>
+          </div>
+        `;
+      }
+    }
+
+    function renderAll() {
+      const container = document.getElementById("tables-container");
+      const pillsBox = document.getElementById("table-pills");
+      const tablesBadge = document.getElementById("total-tables-badge");
+      const rowsBadge = document.getElementById("total-rows-badge");
+
+      tablesBadge.textContent = `${mountedTablesData.length} Table${mountedTablesData.length === 1 ? '' : 's'}`;
+      let totalRows = 0;
+      mountedTablesData.forEach(t => totalRows += (t.row_count || 0));
+      rowsBadge.textContent = `${totalRows} Total Rows`;
+
+      if (mountedTablesData.length === 0) {
+        pillsBox.innerHTML = "";
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📂</div>
+            <div class="empty-title">No Tables Mounted Yet</div>
+            <div class="empty-desc">Upload your CSV files or click "Load Demo Datasets" to populate SQLite tables and preview data rows here.</div>
+            <div style="display: flex; justify-content: center; gap: 10px;">
+              <button class="btn btn-primary" onclick="loadDemoData()">Load Demo Datasets</button>
+              <button class="btn btn-secondary" onclick="document.getElementById('csv-file-input').click()">Upload CSV / JSON</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Render Filter Pills
+      let pillsHtml = `<div class="table-pill ${activeFilter === 'ALL' ? 'active' : ''}" onclick="setFilter('ALL')">All Tables (${mountedTablesData.length})</div>`;
+      mountedTablesData.forEach(t => {
+        const isActive = activeFilter === t.table_name;
+        pillsHtml += `<div class="table-pill ${isActive ? 'active' : ''}" onclick="setFilter('${t.table_name}')">${t.table_name} (${t.row_count || 0})</div>`;
+      });
+      pillsBox.innerHTML = pillsHtml;
+
+      // Render Table Cards
+      const tablesToShow = activeFilter === "ALL" 
+        ? mountedTablesData 
+        : mountedTablesData.filter(t => t.table_name === activeFilter);
+
+      let cardsHtml = "";
+      tablesToShow.forEach(table => {
+        const cols = table.columns || [];
+        const colTypes = table.column_types || {};
+        const rows = table.top_rows || [];
+
+        cardsHtml += `
+          <div class="table-card" id="card-${table.table_name}">
+            <div class="table-card-header">
+              <div class="table-card-title">
+                <span>📁 ${table.table_name}</span>
+                <span class="badge badge-primary">${table.row_count || rows.length} rows</span>
+                <span class="badge badge-dim">${cols.length} columns</span>
+                <span class="badge ${table.source_format && table.source_format !== 'CSV' ? 'badge-json' : 'badge-dim'}">${table.source_format || 'CSV'}</span>
+                ${(table.foreign_keys || []).map(fk => `<span class="badge badge-dim" title="Each row belongs to a row of ${fk.ref_table}">${fk.column} &rarr; ${fk.ref_table}.${fk.ref_column}</span>`).join('')}
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <a href="/api/v1/csv/export/${table.table_name}" class="btn btn-secondary" style="font-size: 11px; padding: 4px 10px;">Export CSV</a>
+              </div>
+            </div>
+
+            <!-- Column Chips -->
+            <div class="columns-bar">
+              <span style="font-size: 11px; color: var(--text-dim); margin-right: 4px;">Columns:</span>
+              ${cols.map(c => {
+                const isLocked = (table.locked_columns || []).includes(c);
+                return `
+                <span class="col-chip ${isLocked ? 'locked' : ''}">
+                  <span>${c}</span>
+                  <span class="col-type">${colTypes[c] || 'TEXT'}</span>
+                  <button class="lock-btn" title="${isLocked ? 'Unlock ' + c + ': questions may use it again' : 'Lock ' + c + ': make it private; questions that need it will be refused'}"
+                    aria-label="${isLocked ? 'Unlock' : 'Lock'} column ${c}"
+                    data-table="${table.table_name}" data-column="${c}" data-lock="${!isLocked}"
+                    onclick="toggleColumnLock(this)">${isLocked ? LOCK_ICON : UNLOCK_ICON}</button>
+                </span>`;
+              }).join('')}
+              <span class="lock-note">Click a padlock to make a column private.</span>
+            </div>
+
+            <!-- Top Rows Table -->
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 40px; color: var(--text-dim); text-align: center;">#</th>
+                    ${cols.map(c => (table.locked_columns || []).includes(c)
+                      ? `<th class="locked-col" title="Locked: private column">${c} (locked)</th>`
+                      : `<th>${c}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.length === 0 
+                    ? `<tr><td colspan="${cols.length + 1}" style="text-align: center; color: var(--text-dim); padding: 24px;">No rows in this table</td></tr>`
+                    : rows.map((r, i) => `
+                      <tr>
+                        <td style="color: var(--text-dim); text-align: center; font-family: var(--font-mono);">${i + 1}</td>
+                        ${cols.map(c => {
+                          const val = r[c];
+                          if ((table.locked_columns || []).includes(c)) {
+                            return `<td><span class="locked-val">hidden</span></td>`;
+                          }
+                          if (val === null || val === undefined) {
+                            return `<td><span class="null-val">null</span></td>`;
+                          }
+                          const text = String(val);
+                          return text.length > 60
+                            ? `<td class="long-val" title="${escapeHtml(text)}">${escapeHtml(text.slice(0, 57))}...</td>`
+                            : `<td>${escapeHtml(text)}</td>`;
+                        }).join('')}
+                      </tr>
+                    `).join('')
+                  }
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-footer">
+              <span>Showing top ${rows.length} rows out of ${table.row_count || rows.length} total rows in SQLite</span>
+              <a href="/" style="color: #60A5FA; text-decoration: none; font-size: 11px;">Query this table with natural language →</a>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = cardsHtml;
+    }
+
+    function setFilter(filter) {
+      activeFilter = filter;
+      renderAll();
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    async function loadDemoData() {
+      try {
+        const res = await fetch("/api/v1/samples/load", { method: "POST" });
+        await res.json();
+        loadTables();
+      } catch (err) {
+        alert("Failed to load demo data: " + err.message);
+      }
+    }
+
+    async function uploadCSV(event) {
+      const files = event.target.files;
+      if (!files.length) return;
+      const formData = new FormData();
+      for (let i = 0; i < files.length; i++) {
+        formData.append("files", files[i]);
+      }
+      try {
+        const res = await fetch("/api/v1/csv/upload", { method: "POST", body: formData });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.detail || "Upload failed");
+        }
+        loadTables();
+      } catch (err) {
+        alert("Upload error: " + err.message);
+      }
+    }
+
+    // Initialize
+    loadTables();
+  </script>
+</body>
+</html>
+
