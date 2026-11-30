@@ -68,7 +68,7 @@ class JsonIngestTests(unittest.TestCase):
         self.assertEqual(self.ing.ingest_json(p)[0]["row_count"], 1)
 
     def test_one_file_with_many_kinds_of_data(self):
-        metas = {m["table_name"]: m for m in self.ing.ingest_json(ROOT / "sample_mixed.json")}
+        metas = {m["table_name"]: m for m in self.ing.ingest_json(ROOT / "tests" / "eval" / "datasets" / "json" / "sample_mixed.json")}
         self.assertEqual(set(metas), {"sample_mixed_info", "departments", "employees", "products", "orders",
                                       "orders_items", "activity_log_login", "activity_log_payment",
                                       "activity_log_support_ticket", "office_locations"})
@@ -84,7 +84,7 @@ class JsonIngestTests(unittest.TestCase):
     def test_json_never_overwrites_tables_from_other_files(self):
         p = self.write("first.json", {"employees": [{"emp_id": "A", "name": "x"}, {"emp_id": "B", "name": "y"}]})
         self.ing.ingest_json(p)
-        names = {m["table_name"] for m in self.ing.ingest_json(ROOT / "sample_mixed.json")}
+        names = {m["table_name"] for m in self.ing.ingest_json(ROOT / "tests" / "eval" / "datasets" / "json" / "sample_mixed.json")}
         self.assertIn("sample_mixed_employees", names)
         self.assertEqual(self.rows("SELECT COUNT(*) FROM employees")[0][0], 2)
 

@@ -1,0 +1,43 @@
+{
+  "company": "Nimbus Analytics",
+  "founded": 2016,
+  "headquarters": { "city": "Bengaluru", "country": "India" },
+  "settings": { "currency": "INR", "fiscal_year_start": "April", "remote_allowed": true },
+  "departments": [
+    { "dept_id": "D1", "name": "Engineering", "budget": "₹45,00,000", "head": "Priya Nair" },
+    { "dept_id": "D2", "name": "Sales", "budget": 2800000, "head": "Arjun Rao" },
+    { "dept_id": "D3", "name": "HR", "budget": "12 lakh", "head": null }
+  ],
+  "employees": [
+    { "emp_id": "E101", "name": "Aarav Sharma", "dept_id": "D1", "salary": 92000, "joined": "2021-04-12",
+      "skills": ["Python", "SQL"], "address": { "city": "Bengaluru", "pincode": "560034" } },
+    { "emp_id": "E102", "name": "Priya Nair", "dept_id": "D1", "salary": "1,05,000", "joined": "15/09/2020",
+      "skills": ["PyTorch", "MLOps"], "address": { "city": "Kochi", "pincode": "682030" } },
+    { "emp_id": "E103", "name": "Arjun Rao", "dept_id": "D2", "salary": 78000, "joined": "Mar 3, 2019",
+      "skills": ["Negotiation"], "address": { "city": "Mumbai" } },
+    { "emp_id": "E104", "name": "Meera Iyer", "dept_id": "D3", "salary": "N/A", "joined": "2024-07-22",
+      "skills": [], "address": { "city": "Chennai", "pincode": "600041" } }
+  ],
+  "products": {
+    "P10": { "name": "InsightHub", "price": 49999.0, "category": "Software", "in_stock": true },
+    "P11": { "name": "DataBridge", "price": "29,999", "category": "Software", "in_stock": false },
+    "P12": { "name": "Edge Sensor", "price": 7500, "category": "Hardware", "in_stock": true }
+  },
+  "orders": [
+    { "order_id": "O-501", "customer": "Acme Corp", "date": "2025-01-14", "status": "delivered",
+      "items": [ { "product_id": "P10", "qty": 2 }, { "product_id": "P12", "qty": 10 } ] },
+    { "order_id": "O-502", "customer": "Globex", "date": "2025-02-03", "status": "shipped",
+      "items": [ { "product_id": "P11", "qty": 1 } ] },
+    { "order_id": "O-503", "customer": "Initech", "date": "2025-02-19", "status": "cancelled",
+      "items": [] }
+  ],
+  "activity_log": [
+    { "type": "login", "user": "E101", "time": "2025-03-01T09:02:00", "device": "laptop", "ip": "10.0.0.4" },
+    { "type": "login", "user": "E103", "time": "2025-03-01T09:15:00", "device": "mobile", "ip": "10.0.0.9" },
+    { "type": "payment", "order_id": "O-501", "time": "2025-03-01T11:40:00", "amount": 174998, "method": "UPI" },
+    { "type": "payment", "order_id": "O-502", "time": "2025-03-02T10:05:00", "amount": 29999, "method": "Card" },
+    { "type": "support_ticket", "customer": "Globex", "time": "2025-03-03T16:20:00", "priority": "high",
+      "issue": "Invoice mismatch", "resolved": false }
+  ],
+  "office_locations": ["Bengaluru", "Mumbai", "Chennai", "Hyderabad", "Pune"]
+}

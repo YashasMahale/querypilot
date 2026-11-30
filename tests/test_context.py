@@ -93,6 +93,17 @@ class ContextEngineTests(unittest.TestCase):
         self.assertEqual(res.anchor_turn, 1)
         self.assertEqual(res.scope_filters, ["department_id = 1"])
 
+    def test_explicit_reference_to_an_earlier_turn(self):
+        self.ask("Show employees in department 1", "SELECT * FROM employees WHERE department_id = 1")
+        self.ask("Show all products", "SELECT * FROM products")
+        self.ask("List the sales in the South region", "SELECT * FROM sales WHERE region = 'South'")
+        res = self.env.context.resolve_context("s", "Go back to my first question. How many of them are there?",
+                                               self.env.ingestor.table_metadata)
+        self.assertEqual((res.kind, res.anchor_turn), ("scope", 1))
+        self.assertEqual(res.scope_filters, ["department_id = 1"])
+        res = self.env.context.resolve_context("s", "Show question 3 again", self.env.ingestor.table_metadata)
+        self.assertEqual(res.anchor_turn, 3)
+
     def test_model_context_is_long(self):
         from app.config import settings as s
         self.assertGreaterEqual(s.params.ollama_num_ctx, 32768)

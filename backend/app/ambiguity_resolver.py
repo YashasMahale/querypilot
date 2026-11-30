@@ -73,6 +73,11 @@ SMALL_GROUP_RE = re.compile(r"\b(small|smallest|tiny)\s+(departments?|teams?|div
 LARGE_GROUP_RE = re.compile(r"\b(big|large|largest|biggest)\s+(departments?|teams?|divisions?)\b|\b(departments?|teams?|divisions?)\s+(that are |which are |are |is )?(big|large)\b")
 
 
+# Endings that turn one real word into another ("engineer" -> "engineering"); a gram that differs
+# from a value only by one of these is a different word form, not a misspelling
+_SUFFIXES = {"s", "es", "ed", "er", "ers", "ing", "ings", "ment", "ments", "ion", "ions", "al", "ly", "ity"}
+
+
 def _words(text: str) -> List[str]:
     return re.findall(r"[a-z0-9]+(?:'[a-z]+)?", text.lower())
 
@@ -125,7 +130,13 @@ class AmbiguityResolver:
                         s = fuzz.ratio(gram, lv)
                         if s > score:
                             best, score = v, s
-                    if best and score >= 84 and abs(len(gram) - len(best)) <= 3:
+                    # A shorter or longer form of the same word ("engineer" vs "Engineering") is a
+                    # different word, not a misspelling
+                    word_form = False
+                    if best:
+                        longer, shorter = (best.lower(), gram) if len(best) >= len(gram) else (gram, best.lower())
+                        word_form = longer.startswith(shorter) and longer[len(shorter):] in _SUFFIXES
+                    if best and score >= 84 and abs(len(gram) - len(best)) <= 3 and not word_form:
                         if re.search(rf"\b{re.escape(best.lower())}\b", q):
                             continue
                         notes.append(f'"{gram}" in the question is a misspelling of the value \'{best}\' in {t}.{col}; '

@@ -71,6 +71,16 @@ _GENERIC_ENTITY_NOUNS = {"one", "person", "item", "row", "record", "entry", "guy
 _NAME_STOPWORDS = {"id", "name", "date", "of", "the", "is", "no", "num", "number", "code"}
 
 
+
+_ORDINALS = {"first": 1, "1st": 1, "initial": 1, "original": 1, "opening": 1, "second": 2, "2nd": 2, "third": 3, "3rd": 3,
+             "fourth": 4, "4th": 4, "fifth": 5, "5th": 5, "sixth": 6, "6th": 6, "seventh": 7, "7th": 7,
+             "eighth": 8, "8th": 8, "ninth": 9, "9th": 9, "tenth": 10, "10th": 10}
+_TURN_REF_RE = re.compile(
+    r"\b(?:my|the|that)\s+(?:very\s+)?(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|1st|2nd|3rd|4th|5th|"
+    r"6th|7th|8th|9th|10th|initial|original|opening|last|previous|latest|most recent)\s+(question|query|request|turn|result|answer)\b"
+    r"|\b(?:question|turn|query)\s+(?:no\.?\s*|number\s*|#\s*)?(\d{1,3})\b"
+)
+
 class TurnRecord(BaseModel):
     turn_index: int
     user_query: str
@@ -532,6 +542,23 @@ class DeepConversationalContextEngine:
 
     # ----------------------------------------------------------------- resolution
 
+    @staticmethod
+    def _turn_by_reference(match, session) -> Optional[TurnRecord]:
+        """The turn an explicit reference points to, if it is still inside the window."""
+        if not session.history:
+            return None
+        word = (match.group(1) or "").lower()
+        number = match.group(3)
+        if number:
+            index = int(number)
+        elif word in ("last", "previous", "latest", "most recent"):
+            return session.history[-1]
+        else:
+            index = _ORDINALS.get(word)
+        if not index:
+            return None
+        return next((t for t in session.history if t.turn_index == index), None)
+
     def resolve_context(
         self,
         session_id: str,
@@ -599,6 +626,13 @@ class DeepConversationalContextEngine:
             # The subject is restated, so earlier filters are offered to the model but never forced
             kind, cue = "weak", _CONTINUE_LEAD_RE.match(q_low).group(0)
 
+        # An explicit reference to an earlier turn ("my first question", "question 2", "the
+        # previous result") anchors the follow-up to exactly that turn, however far back it is
+        ref = _TURN_REF_RE.search(q_low)
+        ref_turn = self._turn_by_reference(ref, session) if ref else None
+        if ref_turn is not None and kind in ("fresh", "weak", "refine", "entity", "substitute"):
+            kind, cue = "scope", ref.group(0)
+
         if kind == "fresh":
             res.is_intent_shift = bool(mentioned) and not any(t in last.active_tables for t in mentioned)
             res.prompt_block = (
@@ -609,7 +643,9 @@ class DeepConversationalContextEngine:
 
         # Anchor: the newest turn in the window, or the newest one about the table the question names
         anchor = last
-        if kind == "scope" and mentioned:
+        if ref_turn is not None:
+            anchor = ref_turn
+        elif kind == "scope" and mentioned:
             anchor = next(
                 (t for t in reversed(session.history) if t.scope_table in mentioned),
                 last
@@ -629,6 +665,11 @@ class DeepConversationalContextEngine:
         ordered = ([anchor.scope_table] if anchor.scope_table else []) + anchor.active_tables + mentioned
         res.active_tables = list(dict.fromkeys(t for t in ordered if t))
         res.prompt_block = self._prompt_block(res, anchor)
+        if anchor is not last:
+            res.prompt_block += (
+                f"\nThe question goes back to turn {anchor.turn_index}, not to the latest turn. Use ONLY the conditions "
+                f"of turn {anchor.turn_index}; do not add filters that later turns introduced."
+            )
         if res.enforce:
             res.enriched_query = f"{q} [scope: {anchor.scope_table} WHERE {' AND '.join(res.scope_filters)}]"
         return res

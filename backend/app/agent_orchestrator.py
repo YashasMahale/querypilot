@@ -117,6 +117,9 @@ class AgentOrchestrator:
         # inside the fixed window and what it inherits from that turn.
         resolution = self.context_engine.resolve_context(session_id, user_question, self.ingestor.table_metadata)
         history = self._history_for_prompt(session_id)
+        if resolution.is_follow_up and resolution.anchor_turn and history and history[-1].get("turn") != resolution.anchor_turn:
+            # The question goes back to an earlier turn: later turns must not leak their filters into it
+            history = [h for h in history if (h.get("turn") or 0) <= resolution.anchor_turn]
 
         # Step 2: Schema linking (all columns of the relevant tables, annotated with value profiles)
         prior_tables = resolution.active_tables or self.context_engine.get_or_create_session(session_id).active_tables
